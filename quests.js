@@ -6,10 +6,14 @@
   const tilted = (el, i) => { el.style.setProperty("--tilt", tilts[i % tilts.length] + "deg"); return el; };
   const away = (el, url) => { el.href = url; el.target = "_blank"; el.rel = "noopener"; return el; };
 
-  /* ---------- writing: real articles first, then blank pages up to three ---------- */
-  const { articles, blank } = quests.writing;
-  const sheets = articles.map((a) => away(make("a", "sheet", make("h3", "", a.title), a.line && make("p", "", a.line), a.date && make("time", "", a.date)), a.url));
-  while (sheets.length < 3) sheets.push(make("div", "sheet blank", sheets.length === 0 ? make("p", "scribble", blank) : null));
+  /* ---------- writing: a card for each article ---------- */
+  const sheets = quests.writing.articles.map((a) => {
+    const inside = [a.photo && picture(a.photo, a.alt), make("h3", "", words(a.title)), a.line && make("p", "", a.line)];
+    if (a.url) return away(make("a", "sheet", ...inside), a.url);
+    const sheet = make(a.article ? "a" : "div", "sheet", ...inside);
+    if (a.article) sheet.href = "article.html?a=" + a.article;
+    return sheet;
+  });
 
   /* ---------- videos: nothing loads from YouTube until someone presses play ---------- */
   function play(video) {
@@ -50,7 +54,7 @@
     ["writing", quests.writing, null, make("div", "sheets", ...sheets.map(tilted))],
     ["videos", quests.videos, more, make("div", "videos", ...shots.map(tilted))],
     ["visuals", quests.visuals, null, make("div", "visuals", ...pieces)]
-  ].map(([id, part, extra, body]) => {
+  ].filter(([, part]) => part.show !== false).map(([id, part, extra, body]) => {
     const section = make("section", "quest", make("h2", "", part.title), part.line ? make("p", "", words(part.line)) : extra, body);
     section.id = id;
     return section;
@@ -79,7 +83,7 @@
   }
   addEventListener("scroll", follow, { passive: true });
   addEventListener("resize", () => follow(true));
-  document.fonts.load('38px "Nanum Pen Script"', "Writing").finally(() => follow(true)); // measure again in the handwriting font
+  document.fonts.load('38px "Nanum Pen Script"', "Videos").finally(() => follow(true)); // measure again in the handwriting font
   follow(true);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "auto" });
 })();

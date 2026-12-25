@@ -3,7 +3,8 @@ window.SITE = (() => {
   // On your own computer you see the "To add" reminders. Visitors to the real site don't:
   // anything still marked TODO, and links without an address, are left out there.
   // Add ?live to a page's address to see what visitors see.
-  const live = !["localhost", "127.0.0.1", ""].includes(location.hostname) || new URLSearchParams(location.search).has("live");
+  const isHome = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  const live = !isHome || new URLSearchParams(location.search).has("live");
   const todo = (x) => typeof x === "string" && x.startsWith("TODO");
   function tidy(value) {
     if (!live) return value;
@@ -15,7 +16,7 @@ window.SITE = (() => {
     if (value && typeof value === "object") {
       const entries = Object.entries(value).map(([k, v]) => [k, k === "facts" ? v.filter(([, text]) => !todo(text)) : tidy(v)]);
       // A picture, group or chapter with nothing left in it goes altogether.
-      if (entries.some(([k, v]) => v === undefined && ["photo", "photos", "side", "notes", "tests", "steps", "numbers", "quote", "big", "blocks"].includes(k))) return undefined;
+      if (entries.some(([k, v]) => v === undefined && ["photo", "photos", "side", "notes", "tests", "steps", "numbers", "quote", "big", "blocks", "title"].includes(k))) return undefined;
       return Object.fromEntries(entries.filter(([, v]) => v !== undefined));
     }
     return value;
@@ -68,5 +69,13 @@ window.SITE = (() => {
 
   const top = document.getElementById("links");
   if (top) top.append(...links.filter((l) => !l.corner).map(link));
-  return { tidy, make, curl, picture, words, isTodo, note, link };
+  // Count each browser once for the visitor map. It remembers "counted" on their own device, nothing else.
+  const counted = (async () => {
+    if (isHome) return;
+    try {
+      if (localStorage.getItem("counted")) return;
+      if ((await fetch("/api/visits", { method: "POST" })).ok) localStorage.setItem("counted", "yes");
+    } catch { /* no counter, or storage is switched off: carry on */ }
+  })();
+  return { isHome, counted, tidy, make, curl, picture, words, isTodo, note, link };
 })();

@@ -45,18 +45,14 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .quest h3 { font: 700 1.6rem/1.08 var(--sans); letter-spacing: -0.035em; color: var(--red); }
 
 /* Writing */
-.sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; align-items: start; margin-top: 40px; }
 .sheet {
-  --line: 32px; min-height: 256px; padding: 34px 22px 20px 44px; rotate: var(--tilt); color: var(--ink); text-decoration: none;
-  background:
-    linear-gradient(90deg, transparent 31px, rgb(186 41 35 / 0.35) 31px 32.5px, transparent 32.5px),
-    repeating-linear-gradient(transparent 0 calc(var(--line) - 1.5px), rgb(42 23 18 / 0.13) calc(var(--line) - 1.5px) var(--line)) 0 32px,
-    var(--print);
+  padding: 14px 14px 22px; rotate: var(--tilt); color: var(--ink); text-decoration: none; background: var(--print);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 22px rgb(0 0 0 / 0.26);
 }
-.sheet p { margin-top: 10px; line-height: 1.4; }
-.sheet time { display: block; margin-top: 12px; font-size: 0.95rem; }
-.sheet .scribble { margin: 0; font: 400 2.1rem/32px var(--hand); }
+.sheet img { aspect-ratio: 4 / 3; object-fit: cover; }
+.sheet h3 { margin-top: 16px; }
+.sheet p { margin-top: 8px; line-height: 1.4; }
 a.sheet:hover h3, .shot:hover h3, .piece .card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 /* Videos: two wide ones stacked, the tall one beside them */
@@ -92,17 +88,15 @@ a.sheet:hover h3, .shot:hover h3, .piece .card:hover h3 { text-decoration: under
 .piece .card { display: block; width: 100%; padding: 14px 14px 20px; }
 .piece .card p { margin-top: 5px; padding-right: 160px; }
 .piece h3 { margin-top: 16px; }
-.piece .note { position: absolute; right: -14px; bottom: -96px; cursor: default; }
+.piece .note { position: absolute; right: 18px; bottom: -72px; width: 136px; min-height: 104px; padding: 18px 10px 12px 12px; font-size: 20px; cursor: default; }
+.piece .note b { margin-bottom: 4px; font-size: 27px; }
 .piece.wide { grid-column: 1 / -1; width: 84%; }
-.piece.wide .note { right: -110px; bottom: 64px; }
+.piece.wide .note { right: -124px; bottom: 64px; }
 
 @media (max-width: 1080px) {
   .page { grid-template-columns: 196px minmax(0, 1fr); gap: 0 40px; }
   .side h1 { font-size: 3rem; }
   .list { padding-right: 14px; }
-  .sheet .scribble { font-size: 1.8rem; }
-  .sheets { gap: 18px; }
-  .sheet { padding-right: 14px; }
   .piece .card p { padding-right: 110px; }
 }
 @media (max-width: 720px) {
@@ -117,12 +111,8 @@ a.sheet:hover h3, .shot:hover h3, .piece .card:hover h3 { text-decoration: under
   .sheets, .videos, .visuals { grid-template-columns: minmax(0, 1fr); }
   .shot.tall { grid-column: auto; grid-row: auto; }
   .tall .frame img { aspect-ratio: 4 / 5; }
-  .sheet { min-height: 224px; }
-  .sheet.blank + .sheet.blank { display: none; } /* one empty page is enough on a phone */
   .visuals { gap: 132px; }
   .piece.wide { width: 100%; }
-  .piece .note, .piece.wide .note { width: 146px; min-height: 140px; right: -6px; bottom: -92px; }
-  .piece .note { font-size: 22px; }
-  .piece .note b { font-size: 30px; }
+  .piece .note, .piece.wide .note { right: 10px; bottom: -76px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

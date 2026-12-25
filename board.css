@@ -2,7 +2,7 @@
 .view { position: fixed; inset: var(--bar) 0 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .view.dragging { cursor: grabbing; }
 .mat {
-  position: absolute; left: 0; top: 0; width: 2320px; height: 900px; transform-origin: 0 0; border-radius: 26px;
+  position: absolute; left: 0; top: 0; width: 2860px; height: 900px; transform-origin: 0 0; border-radius: 26px;
   background:
     linear-gradient(var(--mat-line) 1.5px, transparent 1.5px) 40px 40px / 100px 100px,
     linear-gradient(90deg, var(--mat-line) 1.5px, transparent 1.5px) 40px 40px / 100px 100px,
@@ -24,6 +24,8 @@
 .thing.held { cursor: grabbing; }
 
 @keyframes stick { from { rotate: calc(var(--tilt) + 9deg); translate: 0 -16px; } }
+.project .note { width: 128px; min-height: 104px; padding: 18px 9px 12px 11px; font-size: 20px; }
+.project .note b { margin-bottom: 4px; font-size: 27px; }
 .mat .note { animation: stick 420ms cubic-bezier(0.3, 1.5, 0.6, 1); }
 
 .tape { position: absolute; padding: 5px 14px 6px; translate: -50% -50%; background: #f4dfa9; color: var(--ink); font: 400 26px/1 var(--hand); white-space: nowrap; box-shadow: 0 2px 3px rgb(0 0 0 / 0.25); pointer-events: none; transition: opacity 250ms; }
@@ -58,7 +60,8 @@
   .set { display: block; }
   .project { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin-top: 56px; }
   .card { width: 100%; margin-bottom: 14px; }
-  .note { width: 146px; min-height: 146px; z-index: 1; cursor: auto; }
+  .note { z-index: 1; cursor: auto; }
+  .project .note { width: 138px; }
   .hello + .note { display: none; } /* it explains dragging, which phones don't have */
   .scrap { display: none; }
 }

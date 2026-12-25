@@ -6,6 +6,7 @@
 //     summary: "One or two sentences. What is it, and who does it help?",
 //     facts:   [["My part", "..."], ["Team", "..."]],
 //     chapters: [ { name: "short name for the ruler", title: "Say what you found out.", blocks: [ ... ] } ]
+//     Leave out name to keep a chapter under the ruler mark before it.
 //   }
 //
 // Blocks you can use in a chapter, in any order:
@@ -17,9 +18,17 @@
 //   { numbers: [ { big: "3", small: "hand types" } ] }                 big numbers
 //   { notes: [ { big: "...", small: "..." } ] }                        sticky notes
 //   { flow: ["This happens", "then this", "then this"] }               cause and effect
+//   { scenes: [ { photo, alt, text }, ... ] }                         a drawn story, joined by one line (use see-through .png drawings)
 //   { steps: [ { big: "Week 1", small: "..." } ] }                     a timeline
 //   { tests: [ { photo, name, good, bad } , { ..., kept: true } ] }    versions you tried
+//   { sketches: [ { photo, alt, name, text }, { ..., kept: true } ] }   sketches on white, with the chosen one big
+//   { found: [ { photo, alt, big, small } ] }                         photos with a small sticky note under each
 //   { quote: "...", by: "who said it" }                                something a person told you
+//   { link: "Words to click", url: "https://..." }                     a link to somewhere else
+//   { model, shade, still, alt, caption, colours }                     a 3D model you can turn (files are in the models folder)
+//
+// To open a page with a film, add  film: { file: "name.mp4", still: "name.jpg", alt: "..." }  next to summary.
+// To show a page's images straight, with no white frame, add  plain: true  next to summary.
 //
 // Pictures go in the images folder. Anything starting with "TODO" shows as a dashed reminder.
 // Side quests don't need an entry here. Their page is built from "story" in content.js.
@@ -113,83 +122,187 @@ window.CASES = {
   },
 
   shredder: {
-    summary: "A tall, faceted paper shredder for your desk. One red slider works the whole thing.",
+    summary: "A compact paper shredder I designed for classrooms, art studios and craft desks. You run it with one slider on the front.",
     facts: [
-      ["My part", "TODO: what did you do yourself?"],
-      ["Team", "TODO: solo or group?"],
-      ["Course", "CAD 2, semester 5"],
-      ["When", "TODO: month and year, and how many weeks"],
-      ["Size", "300 × 145 × 329 mm"]
+      ["My part", "I did the sketches, foam model, CAD, renders and the painted model"],
+      ["Team", "Five of us did the product analysis together. The design after that is my own."],
+      ["Course", "Physical Product Design, semester 5"],
+      ["When", "August to December 2026"],
+      ["Size", "329 mm tall, 300 mm wide, 145 mm deep"],
+      ["Stage", "Full CAD and a painted model that doesn't shred"]
     ],
     chapters: [
       {
-        name: "Problem",
-        title: "Why another shredder?",
+        name: "3D model",
+        title: "The final design",
         blocks: [
-          "TODO: who is this for, and what was wrong with the shredders they had?",
-          { photo: "TODO: a photo of an ordinary shredder, or the desk this is meant for" }
+          {
+            model: "shredder.glb", shade: "shredder-shade.jpg", still: "shredder-66.jpg",
+            alt: "3D model of a tall, faceted paper shredder with ribs around the bin and a slider on the front.",
+            caption: "My CAD model. Drag it to turn it around, or tap a colour to see the other sets I tried.",
+            // name, lid, bin, slider
+            colours: [
+              ["Cloud blue (the final one)", "#A3C5DD", "#A3C5DD", "#FF764B"],
+              ["Cloud and frost", "#A3C5DD", "#E3E8EA", "#FF764B"],
+              ["Cloud and terracotta", "#A3C5DD", "#F1EEE8", "#B9654A"],
+              ["Deep green", "#2F5A3E", "#2F5A3E", "#F1EEE8"],
+              ["Green and sage", "#2F5A3E", "#8FA68A", "#FF764B"],
+              ["Green and frost", "#2F5A3E", "#E3E8EA", "#CDB89B"],
+              ["Terracotta", "#B9654A", "#B9654A", "#F1EEE8"],
+              ["Terracotta and cloud", "#B9654A", "#C9DCEB", "#2F5A3E"],
+              ["Clay and warm white", "#D49A7A", "#F1EEE8", "#7A4B35"],
+              ["Slate and salmon", "#7C95AE", "#C9DCEB", "#FF764B"],
+              ["Slate mono", "#7C95AE", "#7C95AE", "#F1EEE8"],
+              ["Graphite and cloud", "#5A5D60", "#A3C5DD", "#FF764B"],
+              ["Charcoal office", "#2E2F31", "#5A5D60", "#CDB89B"],
+              ["Warm white and green", "#F1EEE8", "#2F5A3E", "#B9654A"],
+              ["Champagne and sage", "#CDB89B", "#8FA68A", "#2F5A3E"]
+            ]
+          }
+        ]
+      },
+      {
+        name: "Problem",
+        title: "Why a paper shredder?",
+        blocks: [
+          "Paper shredders are designed as office equipment. They look boring, and they feel out of place in a classroom or an art studio.",
+          "But people there can use shredded paper for collages, paper installations, packaging and other craft work. So I wanted to design a small one that could sit on a desk in a school or a studio."
+        ]
+      },
+      {
+        name: "Teardown",
+        title: "Taking a shredder apart",
+        blocks: [
+          "Before designing anything, five of us studied a 6-sheet STöK shredder. We opened it up, laid out the parts and worked out what each one does.",
+          { photo: "shredder-parts.jpg", alt: "All the parts of a black paper shredder laid out and numbered, from the slider switch and top shell to the cutters, gears, motor and bottom shell", caption: "The parts of the lid, in the order they fit together" },
+          { photos: [
+            { photo: "shredder-open.jpg", alt: "The shredder's lid opened up, with the motor, circuit board and cutters inside", caption: "Inside the lid" },
+            { photo: "shredder-gears.jpg", alt: "The two halves of the gearbox with its five gears and four screws", caption: "The gearbox" },
+            { photo: "shredder-cutters.jpg", alt: "Two cutter shafts between two black paper guides", caption: "The cutter shafts and paper guides" }
+          ] }
+        ]
+      },
+      {
+        title: "What was annoying about using it",
+        blocks: [
+          "We used it ourselves and watched six other people use it. These were the main problems.",
+          { found: [
+            { photo: "shredder-on.jpg", alt: "The black shredder standing on a wooden table", big: "Is it on?", small: "People weren't sure AUTO was working. Some picked REV because the motor starts right away." },
+            { photo: "shredder-jam.jpg", alt: "Hands pulling stuck strips of paper out of the shredder", big: "It jams", small: "Reverse didn't always help, so people used their hands, toothpicks or pencils." },
+            { photo: "shredder-full.jpg", alt: "The bin full of paper strips, seen from above", big: "Is it full?", small: "You can't see through the bin. You have to open it to check." }
+          ] }
+        ]
+      },
+      {
+        name: "Form",
+        title: "Finding a shape",
+        blocks: [
+          "I looked at things people choose to keep on their tables instead of hiding them. These three gave me the most ideas.",
+          { notes: [
+            { big: "Suitcases", small: "I liked the fluted lines. They look like strips of shredded paper too." },
+            { big: "Gaming consoles", small: "They fit a lot of hardware into something small." },
+            { big: "Milk cartons", small: "For the angled, folded edges." }
+          ] },
+          "I drew my ideas over the existing mechanism, then tried them out in foam and clay.",
+          { sketches: [
+            { photo: "shredder-vase.jpg", alt: "Red pencil sketch of a curved, vase-shaped shredder with its bin pulled out", name: "Vases", text: "I looked at the decor people use to fill up empty spaces." },
+            { photo: "shredder-coffee.jpg", alt: "Sketch of a rounded shredder with swirling windows, seen from an angle and from the front", name: "Coffee machines", text: "You can see the shredded paper inside, and the bin is easy to empty." },
+            { photo: "shredder-waves.jpg", alt: "Sketch of a shredder with curved sides, seen from an angle and from the front", name: "Waves", text: "The sides curve in and out." },
+            { photo: "shredder-console.jpg", alt: "Sketch of an angular shredder with two triangles cut into its side, seen from an angle, from the front and from the top", name: "Gaming consoles, the one I picked", text: "I was stuck between this and the vase. I went with this one because it's compact and it screams paper shredder the most. It has sharp chamfers and two triangles, one cut out and one caved in, which balanced the design for me.", kept: true }
+          ] },
+          { photos: [
+            { photo: "shredder-foam-front.jpg", alt: "Foam model of the chosen shape, showing the two triangles", caption: "The same shape in foam" },
+            { photo: "shredder-foam-side.jpg", alt: "The foam model from an angle", caption: "From the corner" },
+            { photo: "shredder-foam-top.jpg", alt: "The foam model from above, with a slot cut along the top", caption: "The paper slot" }
+          ] },
+          "Carving it helped me a lot. I could see how the design looks from every angle, which I couldn't get from drawing the front and the sides."
         ]
       },
       {
         name: "Slider",
-        title: "Everything is quiet except the one thing you touch.",
+        title: "One slider to run it",
         blocks: [
-          { photo: "shredder-slider.jpg", alt: "Close-up render of a red slider on a blue body", caption: "The only control" },
+          "It has three positions: forward, off and reverse. I made it salmon orange so your eyes go straight to it.",
           { photos: [
-            { photo: "shredder-72.jpg", alt: "Hands feeding a sheet of paper into the top of the model", caption: "Paper goes in along the top" },
-            { photo: "shredder-73.jpg", alt: "A hand moving the red slider on the model", caption: "One slider to work it" }
+            { photo: "shredder-72.jpg", alt: "Hands feeding a sheet of paper into the top of the model", caption: "Paper goes in at the top" },
+            { photo: "shredder-73.jpg", alt: "A hand moving the red slider on the model", caption: "The slider is on the front" }
           ] }
         ]
       },
       {
         name: "Inside",
-        title: "Twelve parts, from the lid to the bin.",
+        title: "Fitting everything inside",
         blocks: [
-          { photo: "shredder-exploded.jpg", alt: "Exploded view with the shell, motor and cutters, control board, housing base and waste bin labelled", caption: "Lid, works, base and bin" },
-          { photo: "shredder-see.jpg", alt: "See-through view of the shredder from above and from the side", caption: "How it all sits together" }
+          "This was the most difficult part of the CAD. When I put the motor and cutters in, I realised my model was 1.5 cm too short, so I had to go back to the sketch and change the dimensions.",
+          { photo: "shredder-exploded.jpg", alt: "Exploded view with the shell, motor and cutters, control board, housing base and waste bin labelled", caption: "How the parts stack up" },
+          { photo: "shredder-see.jpg", alt: "See-through view of the shredder from above and from the side", caption: "The mechanism inside the lid" }
         ]
       },
       {
         name: "Details",
-        title: "Four choices that make it possible to mould.",
+        title: "Designing it to be moulded",
         blocks: [
           { tests: [
-            { photo: "shredder-split.jpg", name: "One centre split", good: "The lid and bin split along the same line, so the moulds stay simple." },
-            { photo: "shredder-66.jpg", name: "Soft edges", good: "5 mm fillets and 15 mm chamfers. Safe to touch, and the plastic flows easily." },
-            { photo: "shredder-wall.jpg", name: "Even 3 mm walls", good: "The same thickness all round, so it doesn't warp or dent." },
-            { photo: "shredder-base.jpg", name: "A separate base", good: "The motor's weight sits on a plate, not on the thin shell." }
+            { photo: "shredder-split.jpg", name: "Split line", good: "The lid and the bin split along the same line, which keeps the moulds simple." },
+            { photo: "shredder-66.jpg", name: "Fillets and chamfers", good: "5 mm fillets and 15 mm chamfers, so it's safe to touch and the plastic flows easily." },
+            { photo: "shredder-wall.jpg", name: "3 mm walls", good: "They're the same thickness all over so the plastic doesn't warp or dent." },
+            { photo: "shredder-base.jpg", name: "Base plate", good: "It holds the weight of the motor, because the outer shell is thin." }
           ] }
         ]
       },
       {
         name: "Colour",
-        title: "Trying it in different light.",
+        title: "Choosing the colours",
         blocks: [
-          { photos: [
-            { photo: "shredder-blue.jpg", alt: "Teal shredder in green light", caption: "Teal" },
-            { photo: "shredder-pink.jpg", alt: "Teal shredder in pink light", caption: "Pink light" },
-            { photo: "shredder-orange.jpg", alt: "Grey-green shredder in orange light", caption: "Orange light" },
-            { photo: "shredder-grey.jpg", alt: "Grey shredder in soft light", caption: "Grey" }
+          "I tried fifteen colour sets on the same CAD model. Black and charcoal looked like office equipment again. I went with cloud blue for both the lid and the bin, and salmon orange for the slider.",
+          "The fluted lines started as decoration. Then I connected them to the line where the lid opens, so they also give you a grip to lift it.",
+          { photo: "shredder-big-teal.jpg", alt: "Render of the shredder in teal against a pink wall, with an orange slider" },
+          { photo: "shredder-big-close.jpg", alt: "Close-up render of the orange slider with a band of warm light across it" },
+          { photo: "shredder-big-strip.jpg", alt: "Render of the shredder in shadow, with a strip of orange light falling across the slider" }
+        ]
+      },
+      {
+        name: "Making",
+        title: "Making the model",
+        blocks: [
+          { steps: [
+            { big: "Bin", small: "I cut three sides from MDF on the CNC. It only takes panels up to 24 cm, so I had to split the bin into sections, and I made the last side by hand." },
+            { big: "Fluted lines", small: "I cut the strips separately and glued them on one by one. The grooves went from 1 mm to 2 mm deep because of the drill bit." },
+            { big: "Lid", small: "I 3D printed it in two halves and glued them together." },
+            { big: "Paint", small: "It took four coats of wood sealant, putty, an insane amount of sanding, primer and two coats of colour." }
           ] },
-          { photo: "shredder-render.jpg", alt: "Large render of the teal shredder against a pink wall", caption: "Render" }
+          { photos: [
+            { photo: "shredder-cnc.jpg", alt: "A CNC machine cutting ribs into an MDF panel", caption: "Cutting a side on the CNC" },
+            { photo: "shredder-ribs.jpg", alt: "Hands pressing thin MDF strips onto the bin", caption: "Gluing on the strips" },
+            { photo: "shredder-lid.jpg", alt: "Hands sanding the two-part printed lid", caption: "Joining the two halves of the lid" },
+            { photo: "shredder-fit.jpg", alt: "Grey lid sitting on a bare MDF bin", caption: "The lid on the bin" },
+            { photo: "shredder-primer.jpg", alt: "White lid on a grey-brown bin by a window", caption: "After primer" },
+            { photo: "shredder-paint.jpg", alt: "The model in pale blue on a workshop table", caption: "After the first blue coat" }
+          ] }
         ]
       },
       {
         name: "Model",
-        title: "Then it became real.",
+        title: "The finished model",
         blocks: [
           { photos: [
-            { photo: "shredder-66.jpg", alt: "The pale blue physical model from the side", caption: "The finished model" },
-            { photo: "shredder-top.jpg", alt: "The model from above, showing the long paper slot", caption: "From above" }
+            { photo: "shredder-66.jpg", alt: "The pale blue physical model from the side", caption: "Side" },
+            { photo: "shredder-top.jpg", alt: "The model from above, showing the long paper slot", caption: "Top" }
           ] },
-          { photo: "shredder-67.jpg", alt: "Front of the model with ribs and a red slider", caption: "Front" },
-          "TODO: how was the model made, and what went wrong on the way?"
+          { photo: "shredder-67.jpg", alt: "Front of the model with ribs and a red slider", caption: "Front" }
         ]
       },
       {
         name: "Next",
-        title: "What I'd do next",
-        blocks: ["TODO: what would you change now?", "TODO: did anyone try it on their desk? What did they say?"]
+        title: "What I'd change",
+        blocks: [
+          { notes: [
+            { big: "Move the slider", small: "The slider and the chamfer should go on the other side, away from the gearbox." },
+            { big: "Draft angles", small: "They were hard to add with so many extruded lines on the bin." },
+            { big: "Safety", small: "I still need to check the gaps inside, and how it holds up around kids." }
+          ] },
+          "The biggest thing I learnt was to look beyond what a product is supposed to do, and see what happens when people use it."
+        ]
       }
     ]
   },
@@ -289,6 +402,126 @@ window.CASES = {
           ] },
           "These came from the feedback at IDC.",
           "TODO: did you make any of these changes?"
+        ]
+      }
+    ]
+  },
+
+  dirghayu: {
+    // The film plays at the top of the page. It lives in the images folder.
+    plain: true,
+    film: { file: "dirghayu.mp4", still: "dirghayu.jpg", alt: "Dirghayu film, a minute and a half: a sleepless night, then a day guided by small cards" },
+    summary: "Dirghāyu means a long life. We asked what that takes today, and designed a clock that hands you one small thing to do at the right time of day.",
+    facts: [
+      ["Team", "Rosalea Matta and Siddharth Saripalle"],
+      ["When", "December 2025"],
+      ["Stage", "Research, renders, printed cards and a mock app. No working clock yet."]
+    ],
+    chapters: [
+      {
+        name: "Problem",
+        title: "It started with a blessing.",
+        blocks: [
+          { photo: "dirghayu-blessing.jpg", alt: "Sketch of a grandson bowing to his grandparents, then wondering what it means to live long", caption: "Dirghāyuṣmān bhavaḥ: may you live a long, healthy and prosperous life" },
+          "Grandparents say it when you bow to them. We wanted to know what it asks of you now."
+        ]
+      },
+      {
+        title: "A long life is five things in balance.",
+        blocks: [
+          { notes: [
+            { big: "Physical", small: "Energy, movement, sleep, digestion and recovery" },
+            { big: "Emotional", small: "Working through feelings and stress", colour: "pink" },
+            { big: "Social", small: "Building and keeping real connections", colour: "yellow" },
+            { big: "Intelligence", small: "Clear thinking, focus and learning", colour: "aqua" },
+            { big: "Meaning", small: "Bouncing back and adapting without collapsing", colour: "lime" }
+          ] },
+          { photo: "dirghayu-tilt.jpg", alt: "Five cracked balls rolling down a tilted line, labelled fragmented sleep, emotional overload, hyper digital life, constant input and low recovery", caption: "How they look on an ordinary day" }
+        ]
+      },
+      {
+        title: "The cool version of life has a shadow.",
+        blocks: [
+          { photo: "dirghayu-cool.jpg", alt: "Hustle, independence, strength, freedom and dedication as balls, casting shadows that read sleeplessness, isolation, emotional numbing, intoxication and overwork", caption: "What we praise, and what it can hide" },
+          { numbers: [{ big: "4×", small: "the risk of infection if you sleep less than six hours (Prather et al., 2015)" }, { big: "30%", small: "slower mental decline in older people with a strong sense of purpose (Boyle et al., 2012)" }] },
+          "People already have plenty of advice. Most of it is a quick fix or someone else's routine. Nothing helps you notice which of the five is slipping.",
+          { quote: "How might we help people notice when one of the five drifts, and guide them back?", by: "The question we designed for" }
+        ]
+      },
+      {
+        name: "Decisions",
+        title: "Four choices kept it small.",
+        blocks: [
+          { notes: [
+            { big: "Follow the day", small: "Ayurveda splits it into blocks with their own energy: vata, pitta or kapha" },
+            { big: "One action", small: "Each card asks for one thing, with an easier version for busy days", colour: "pink" },
+            { big: "No Wi-Fi", small: "So the clock can't turn into one more screen that wants something", colour: "aqua" },
+            { big: "Why comes later", small: "The research waits behind a code until you want it", colour: "lime" }
+          ] }
+        ]
+      },
+      {
+        name: "Solution",
+        title: "A clock that hands you a card.",
+        blocks: [
+          { photo: "dirghayu-clock.jpg", alt: "Render of a rounded, triangular clock from behind, with three slots of cards and a groove for a ball", caption: "The back, with the card slots and the ball's track" },
+          { side: { photo: "dirghayu-face.jpg", alt: "Render of the clock's black face showing 7:30 pm, with cards in the side", caption: "The front" },
+            text: ["The clock holds 6 to 10 cards for each block of the day.", "When the block changes, it plays a short raga and a small ball starts to move. That's your cue to pick a card."] }
+        ]
+      },
+      {
+        title: "One small thing, right now.",
+        blocks: [
+          { photo: "dirghayu-deck.jpg", alt: "Render of a card box with bright illustrated cards", caption: "The deck" },
+          { photos: [
+            { photo: "dirghayu-cards.jpg", alt: "Two printed cards on a table, one about changing your seat and one about dropping your shoulders", caption: "Printed cards" },
+            { photo: "dirghayu-hand.jpg", alt: "A hand holding a blue card about early morning light", caption: "Two minutes of early light" }
+          ] },
+          "Scan the code on a card to open the research behind it."
+        ]
+      },
+      {
+        title: "The app is for when you ask why.",
+        blocks: [
+          { photos: [
+            { photo: "dirghayu-app1.jpg", alt: "Phone screen with the current card and other activities", caption: "Today: the card for right now" },
+            { photo: "dirghayu-app2.jpg", alt: "Phone screen with a map of linked topics", caption: "Repository: topics you can wander through" },
+            { photo: "dirghayu-app3.jpg", alt: "Phone screen with a profile, a streak and a calendar of photos", caption: "My space: your streak, in photos" }
+          ] },
+          { photo: "dirghayu-map.jpg", alt: "A card that says dim your lights by 20 percent, opened up into a map of causes and effects", caption: "One card, opened up: why dimming your lights helps" }
+        ]
+      },
+      {
+        title: "How it goes on a bad day",
+        blocks: [
+          { scenes: [
+            { photo: "dirghayu-day1.png", alt: "Sketch of a worried person behind a messy pile of papers", text: "He's juggling too much, and his balance is slipping." },
+            { photo: "dirghayu-day2.png", alt: "Sketch of him turning to look at the clock", text: "He notices Dirghāyu." },
+            { photo: "dirghayu-day3.png", alt: "Sketch of a hand pulling a yellow card from the clock", text: "He picks a card, curious which of the five it speaks to." },
+            { photo: "dirghayu-day4.png", alt: "Sketch of a phone scanning the yellow card", text: "He scans it, and the app gives him one simple thing to do." },
+            { photo: "dirghayu-day5.png", alt: "Sketch of him sitting cross-legged, calm", text: "He does it. One small moment of realignment." },
+            { photo: "dirghayu-day6.png", alt: "Sketch of him taking a photo with his phone", text: "He adds a photo of the day, and slowly builds a streak." },
+            { photo: "dirghayu-day7.png", alt: "Sketch of him exploring a map of topics on a screen", text: "He explores the repository to see his patterns, and what they mean." },
+            { photo: "dirghayu-day8.png", alt: "Sketch of him smiling behind a tidy desk", text: "He starts to see his balance. Small changes become long-term stability." }
+          ] }
+        ]
+      },
+      {
+        name: "Process",
+        title: "Before it looked like this",
+        blocks: [
+          { photo: "dirghayu-sketches.jpg", alt: "Notebook pages with small drawings of clocks, cards and characters", caption: "Notebook pages" }
+        ]
+      },
+      {
+        title: "What it would take",
+        blocks: [
+          { numbers: [{ big: "₹150–350", small: "our estimate for a full box of cards" }, { big: "₹900–1,500", small: "our estimate per clock, if you make 10,000 or more" }] },
+          { steps: [
+            { big: "0–6 months", small: "Test the five-part idea with 50 to 150 people." },
+            { big: "6–12 months", small: "Suggest cards that fit each person." },
+            { big: "12–24 months", small: "Share it with family, and try it in schools and colleges." }
+          ] }
         ]
       }
     ]

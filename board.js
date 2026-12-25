@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const view = $("view"), mat = $("mat"), svg = $("threads"), tidy = $("tidy");
   const phone = matchMedia("(max-width: 760px)");
-  const MAT = { w: 2320, h: 900 };
+  const MAT = { w: 2860, h: 900 };
 
   /* ---------- put everything on the mat ---------- */
   const things = [];

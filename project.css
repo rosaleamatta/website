@@ -20,11 +20,13 @@ main { padding-top: var(--bar); }
 .head .for { margin-top: 20px; font: 400 clamp(1.5rem, 2.7vw, 2.5rem)/1.1 var(--sans); letter-spacing: -0.035em; }
 .head .summary { margin-top: 36px; max-width: 34ch; font-size: 1.25rem; line-height: 1.45; }
 .head .todo { color: inherit; }
-.cover { position: relative; justify-self: center; width: min(100%, 420px); padding-right: 60px; }
+.cover { position: relative; justify-self: center; width: min(100%, 540px); }
 .cover .card { width: 100%; padding: 14px; cursor: default; --tilt: -2deg; }
 .cover .card :is(img, video) { max-height: 56vh; object-fit: cover; }
-.cover .note { position: absolute; right: -44px; top: 34px; cursor: default; }
-.cover .note + .note { top: auto; right: auto; bottom: -92px; left: 28px; }
+/* Small notes under the picture. They only touch its white border. */
+.cover .under { position: relative; display: flex; justify-content: flex-end; gap: 18px; margin: -8px 22px 0 0; }
+.cover .note { width: 132px; min-height: 104px; padding: 18px 10px 12px 12px; font-size: 20px; cursor: default; }
+.cover .note b { margin-bottom: 4px; font-size: 27px; }
 
 /* Ruler and reading column */
 .story { display: grid; grid-template-columns: 168px minmax(0, 1080px); gap: clamp(32px, 6vw, 104px); padding: 0 clamp(20px, 4vw, 64px); }
@@ -66,9 +68,9 @@ main { padding-top: var(--bar); }
 .numbers { display: flex; flex-wrap: wrap; gap: 28px 72px; }
 .numbers b { display: block; color: var(--red); font: 100 clamp(5rem, 10vw, 9rem)/0.85 var(--sans); letter-spacing: -0.06em; }
 .numbers span { display: block; margin-top: 14px; max-width: 16ch; font-size: 1.1rem; line-height: 1.3; }
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px; }
-.notes .note { width: auto; min-height: 240px; padding: 36px 24px 28px; font-size: 1.9rem; cursor: default; }
-.notes .note b { margin-bottom: 10px; font-size: 3rem; }
+.notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 220px)); gap: 24px; }
+.notes .note { width: auto; min-height: 168px; padding: 26px 18px 20px; font-size: 1.5rem; cursor: default; }
+.notes .note b { margin-bottom: 8px; font-size: 2.1rem; }
 .flow { display: flex; flex-wrap: wrap; gap: 14px 0; }
 .flow li { position: relative; flex: 1 1 190px; padding: 20px 20px 20px 44px; background: var(--red); color: var(--print); font-weight: 700; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.02em; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); display: flex; align-items: center; min-height: 92px; }
 .flow li + li { margin-left: -14px; }
@@ -111,7 +113,7 @@ main { padding-top: var(--bar); }
 }
 @media (max-width: 900px) {
   .head { grid-template-columns: minmax(0, 1fr); gap: 64px; padding-top: 48px; }
-  .cover { justify-self: start; width: min(86%, 380px); }
+  .cover { justify-self: start; width: min(100%, 460px); }
   .story { display: block; padding: 0; }
   .ruler {
     top: var(--bar); z-index: 5; width: 100%; margin: 0; display: flex; overflow-x: auto; scrollbar-width: none;
@@ -126,10 +128,10 @@ main { padding-top: var(--bar); }
   .side { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 }
 @media (max-width: 620px) {
-  .cover .note + .note { bottom: -122px; }
-  .head { padding-bottom: 160px; }
-  .cover .note { width: 136px; min-height: 136px; font-size: 21px; right: -40px; }
-  .cover .note b { font-size: 31px; }
+  .head { padding-bottom: 72px; }
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .notes .note { min-height: 140px; padding: 22px 12px 14px; font-size: 1.3rem; }
+  .notes .note b { font-size: 1.75rem; }
   .flow { display: block; }
   .flow li:nth-child(n) { min-height: 0; margin: 0 0 4px; padding: 16px 18px 28px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px)); }
   .tests .kept { display: block; padding: 24px 24px 28px; }
@@ -142,3 +144,83 @@ main { padding-top: var(--bar); }
 @media (max-width: 900px) { .head h1.long { font-size: min(15vw, 6rem); } }
 .ruler:empty { visibility: hidden; }
 @media (max-width: 900px) { .ruler:empty { display: none; } }
+
+/* The turning 3D model */
+.model .stage { position: relative; height: min(76vh, 700px); overflow: hidden; background: linear-gradient(128deg, rgb(92 38 28 / 0.62) 17%, transparent 34%), radial-gradient(circle at 56% 40%, #f3c3b0, #d98f7c 80%); }
+.model .stage :is(canvas, img) { display: block; width: 100%; height: 100%; }
+.model .stage img { object-fit: contain; }
+.model canvas { cursor: grab; }
+.model canvas:active { cursor: grabbing; }
+.model canvas:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.turn { position: absolute; right: 16px; bottom: 16px; height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--red); color: var(--print); font: 700 1rem var(--sans); cursor: pointer; }
+.tray { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 18px; }
+.tray[hidden] { display: none; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+/* each button is a tiny shredder: lid, bin and slider */
+.dot { position: relative; width: 44px; height: 48px; padding: 0; border: 0; background: linear-gradient(var(--lid) 42%, var(--bin) 42%) center / 28px 34px no-repeat; cursor: pointer; }
+.dot::before { content: ""; position: absolute; left: 13px; top: 11px; width: 4px; height: 8px; background: var(--slider); }
+.dot::after { content: ""; position: absolute; inset: 7px 8px; box-shadow: 0 0 0 1px rgb(42 23 18 / 0.25); }
+.dot[aria-pressed="true"]::after { inset: 3px 4px; box-shadow: 0 0 0 3px var(--red); }
+.picked { font-weight: 700; }
+.model figcaption { margin-top: 10px; max-width: 60ch; line-height: 1.4; }
+.go { font-weight: 700; color: var(--red); text-underline-offset: 4px; }
+
+/* A project that opens with its film */
+.head.with-film { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 32px; padding-bottom: 72px; }
+.film { display: block; justify-self: center; width: min(100%, (100svh - var(--bar) - 170px) * 16 / 9); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 36px rgb(0 0 0 / 0.3); }
+.with-film .words { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 72px; align-items: end; }
+.with-film .words .summary { grid-column: 2; grid-row: 1 / 3; margin: 0; max-width: 42ch; }
+@media (max-width: 900px) {
+  .with-film .words { display: block; }
+  .with-film .words .summary { margin-top: 28px; }
+  .film { width: 100%; }
+  .model .stage { height: min(68vh, 460px); }
+}
+
+/* Pages marked plain: images sit straight, with no white frame */
+.plain .print { padding: 0; background: none; box-shadow: none; rotate: none; }
+.plain .print figcaption { padding: 10px 0 0; }
+.plain .next img, .plain .next:hover img { padding: 0; background: none; rotate: none; }
+.plain .closer { padding: 0; }
+.plain .closer p { padding: 14px 110px 14px 16px; margin: 0; }
+.plain .print img[src*="dirghayu-sketches"] { mix-blend-mode: multiply; } /* its own white background melts into the page */
+
+/* A drawn story: scenes step down the page left and right, joined by one line */
+.scenes-wrap { position: relative; container-type: inline-size; }
+.scenes-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.scenes-wrap path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.scenes-wrap circle { fill: var(--ink); }
+.scenes { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 205px; column-gap: 72px; }
+.scenes li { grid-row: span 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 22px; align-items: center; align-self: start; }
+.scenes li:nth-child(even) { grid-column: 2; }
+.scenes li:nth-child(odd) { grid-column: 1; }
+.scenes img { width: calc(var(--w, 1) * 100%); margin: 0 auto; }
+.scenes p { font-size: 1.2rem; line-height: 1.35; font-weight: 500; text-wrap: pretty; }
+@container (max-width: 760px) {
+  .scenes { --narrow: 1; display: block; }
+  .scenes li { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; max-width: 560px; margin: 0 auto; }
+  .scenes li + li { margin-top: 104px; }
+  .scenes li:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .scenes li:nth-child(even) .drawing { order: 2; }
+}
+
+/* Concept sketches on white paper. The chosen one takes the full width. */
+.sketches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
+.sketches button { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 12px; border: 0; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 18px rgb(42 23 18 / 0.12); cursor: zoom-in; }
+.sketches img { width: 100%; height: 100%; object-fit: contain; }
+.sketches h3 { margin-top: 16px; font: 700 1.35rem/1.15 var(--sans); letter-spacing: -0.03em; }
+.sketches p { margin-top: 8px; max-width: 60ch; line-height: 1.4; }
+.sketches .kept { grid-column: 1 / -1; }
+.sketches .kept button { aspect-ratio: auto; padding: clamp(12px, 3vw, 36px); }
+.sketches .kept img { height: auto; }
+.sketches .kept h3 { margin-top: 24px; font-size: 2rem; letter-spacing: -0.045em; }
+.sketches .kept p { font-size: 1.25rem; line-height: 1.5; }
+
+/* What went wrong: a photo, with a small note stuck to its bottom edge */
+.found { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+.found img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.found .note { width: min(86%, 230px); min-height: 0; margin: -22px 0 0 14px; padding: 20px 14px 18px 16px; font-size: 1.4rem; cursor: default; }
+.found .note b { font-size: 1.9rem; }
+@media (max-width: 620px) {
+  .sketches, .found { grid-template-columns: minmax(0, 1fr); }
+}

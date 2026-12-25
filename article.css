@@ -1,0 +1,18 @@
+.bar { grid-template-columns: 1fr auto; }
+.bar .links { grid-column: 2; }
+article { max-width: 1000px; margin: 0 auto; padding: calc(var(--bar) + 88px) clamp(20px, 4vw, 64px) 120px; }
+article > * { max-width: 680px; margin: 0 auto; }
+h1 { max-width: none; font: 700 clamp(2.7rem, 7vw, 5.6rem)/0.95 var(--sans); letter-spacing: -0.055em; color: var(--red); text-wrap: balance; }
+article .line { max-width: none; margin: 24px 0 0; font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+article p { margin-top: 22px; font-size: 1.2rem; line-height: 1.6; }
+article .from { max-width: none; margin: 14px 0 64px; font-size: 1rem; }
+.from a { color: var(--red); text-underline-offset: 4px; }
+article ul { margin-top: 18px; padding-left: 22px; font-size: 1.2rem; line-height: 1.5; }
+li + li { margin-top: 8px; }
+li::marker { color: var(--red); }
+h2 { margin-top: 72px; font: 700 clamp(1.7rem, 3.4vw, 2.3rem)/1.08 var(--sans); letter-spacing: -0.04em; color: var(--red); text-wrap: balance; }
+figure { max-width: 860px; margin-top: 52px; margin-bottom: 52px; }
+figure img { width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; background: var(--print); }
+figcaption { max-width: 680px; margin: 14px auto 0; line-height: 1.45; }
+.back { display: block; margin-top: 72px; color: var(--red); font-weight: 700; text-underline-offset: 5px; }
+@media (max-width: 760px) { article { padding-top: calc(var(--bar) + 48px); padding-bottom: 80px; } article :is(p, ul) { font-size: 1.1rem; } article .line { font-size: 1.35rem; } article .from { margin-bottom: 44px; font-size: 1rem; } }
