@@ -116,3 +116,6 @@ a.sheet:hover h3, .shot:hover h3, .piece .card:hover h3 { text-decoration: under
   .piece .note, .piece.wide .note { right: 10px; bottom: -76px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A tilted note may hang over the edge on tablets without making the page scroll sideways */
+#page { overflow-x: clip; }

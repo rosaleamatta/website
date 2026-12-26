@@ -1,7 +1,8 @@
-// The words, pictures and positions on the landing page, the board, Side quests and Rosa's corner.
+// The words and pictures on the landing page, Projects, Side quests and Rosa's corner.
 // The in-depth project pages are in cases.js.
 //
-// x, y    where something sits on the mat, in pixels (0, 0 is the mat's top left corner)
+// column  which of the three columns on the projects page it sits in
+// focus   which part of a cropped picture stays in view (0% top, 100% bottom)
 // tilt    how crooked it is, in degrees
 // colour  lime, aqua, lilac, orange, pink or yellow
 // TODO    anything starting with "TODO" shows up as a dashed reminder until you replace it
@@ -10,7 +11,7 @@ window.BOARD = {
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/rosaleamatta" },
     { label: "Resume", url: "rosalea-matta-cv.pdf" },
-    { label: "Email", url: "mailto:rosaleamatta@gmail.com" },
+    { label: "Email", url: "mailto:rosaleamatta@gmail.com,rosalea.matta2024@bitsdesign.edu.in" },
     // corner: true means it only shows in Rosa's corner
     { label: "Substack", url: "", corner: true },
     { label: "YouTube", url: "https://www.youtube.com/@vincarosea_art", corner: true },
@@ -104,75 +105,72 @@ window.BOARD = {
     visuals: { title: "Visuals", line: "Posters and pictures. Open one to see more." }
   },
 
-  // The board
-  hello: {
-    x: 110, y: 200,
-    text: "I craft for experience, function and exploration.",
-    note: { x: 120, y: 440, tilt: -4, colour: "yellow", big: "Go on, touch it", small: "Drag the mat. Move the notes. Open a project." }
-  },
-  me: { x: 330, y: 470, w: 250, tilt: 2.5, image: "home/experience.jpg", alt: "Rosalea building a cardboard model at a workshop table", title: "Rosa's corner", line: "the person behind it" },
-
+  // The projects page. One row for each group, in this order.
   groups: [
-    { id: "projects", name: "Projects", x: 640, y: 85 }
+    { id: "product", name: "Product design" },
+    { id: "research", name: "Design research" },
+    { id: "quests", name: "Visual design" } // these are also on the Side quests page
   ],
 
-  // Threads between projects. "at" slides the label along the thread, from 0 to 1.
+  // The strings between projects: what two of them have in common. Keep the labels short.
+  // "at" slides the label along the string, from 0 to 1.
+  // phone: false leaves it out on phones, where it would run behind another project.
   threads: [
-    { from: "legato", to: "shredder", label: "made in CAD", at: 0.5 }
+    { from: "legato", to: "shredder", label: "a motor inside both", colour: "orange", at: 0.5 },
+    { from: "legato", to: "dirghayu", label: "both help you keep going", colour: "yellow", at: 0.5, phone: false },
+    { from: "crisis", to: "dirghayu", label: "both run on cards", colour: "pink", at: 0.5 },
+    { from: "dirghayu", to: "nimbu", label: "a blessing and a charm", colour: "lime", at: 0.5 },
+    { from: "fractals", to: "kaleido", label: "both kaleidoscopes", colour: "lilac", at: 0.5 }
   ],
 
   projects: [
     {
-      id: "legato", group: "projects", colour: "orange", title: "Legato", line: "for knees getting stronger",
-      x: 640, y: 205, w: 360, tilt: -1.5, image: "legato.jpg", alt: "Render of a white and black robotic knee brace",
+      id: "legato", column: 1, group: "product", colour: "orange", title: "Legato", line: "for knees getting stronger",
+      image: "legato.jpg", alt: "Render of a white and black robotic knee brace",
       notes: [
-        { x: 998, y: 300, tilt: 4, big: "~50 physios", small: "told us what goes wrong at home" },
-        { x: 1002, y: 462, tilt: -3, big: "Either leg", small: "one brace, left or right" }
-      ],
-      scraps: [{ x: 700, y: 590, w: 230, tilt: 3, image: "legato-exploded.jpg", alt: "Line drawing of the electronics inside the brace" }]
+        { tilt: 4, big: "~50 physios", small: "told us what goes wrong at home" },
+        { tilt: -3, big: "Either leg", small: "one brace, left or right" }
+      ]
     },
     {
-      id: "shredder", group: "projects", colour: "aqua", title: "Paper shredder", line: "for classrooms and art studios",
-      x: 1180, y: 205, w: 360, tilt: 1.5, image: "shredder-66.jpg", alt: "Pale grey faceted paper shredder model with a red slider",
+      id: "shredder", column: 3, group: "product", colour: "aqua", title: "Paper shredder", line: "for classrooms and art studios",
+      image: "shredder-66.jpg", alt: "Pale grey faceted paper shredder model with a red slider",
       notes: [
-        { x: 1540, y: 290, tilt: -3, big: "1 slider", small: "forward, off, reverse" },
-        { x: 1536, y: 425, tilt: 4, big: "15 colours", small: "before I picked blue" }
-      ],
-      scraps: [{ x: 1235, y: 585, w: 230, tilt: -4, image: "shredder-69.jpg", alt: "Close-up of the red slider" }]
+        { tilt: -3, big: "1 slider", small: "forward, off, reverse" },
+        { tilt: 4, big: "15 colours", small: "before I picked blue" }
+      ]
     },
     {
-      id: "crisis", group: "projects", colour: "pink", title: "Crisis", line: "for cities after a wildfire",
-      x: 1720, y: 205, w: 380, tilt: -1.5, image: "crisis.jpg", alt: "Red patterned cover of the Crisis board game",
+      id: "crisis", column: 3, group: "research", colour: "pink", title: "Crisis", line: "for cities after a wildfire",
+      image: "crisis.jpg", alt: "Red patterned cover of the Crisis board game",
       notes: [
-        { x: 2098, y: 290, tilt: 3, big: "5 playtests", small: "and a lot of broken promises" },
-        { x: 2102, y: 425, tilt: -3, big: "2× the price", small: "so almost nobody built green" }
-      ],
-      scraps: [{ x: 1745, y: 560, w: 210, tilt: -5, image: "crisis-play.jpg", alt: "Wooden tiles on the Crisis city map" }]
+        { tilt: 3, big: "5 playtests", small: "and a lot of broken promises" },
+        { tilt: -3, big: "2× the price", small: "so almost nobody built green" }
+      ]
     },
     {
-      id: "dirghayu", group: "projects", colour: "yellow", title: "Dirghāyu", line: "for a long, steady life",
-      x: 2290, y: 205, w: 360, tilt: 1.5, image: "dirghayu-clock.jpg", alt: "Render of a rounded, triangular clock with cards in its side",
+      id: "dirghayu", column: 2, group: "research", colour: "yellow", title: "Dirghāyu", line: "for a long, steady life",
+      image: "dirghayu-hand.jpg", alt: "A hand holding a blue card about early morning light",
       notes: [
-        { x: 2650, y: 290, tilt: -3, big: "1 card", small: "with one small thing to do now" },
-        { x: 2646, y: 425, tilt: 4, big: "No Wi-Fi", small: "so it can't nag you" }
-      ],
-      scraps: [{ x: 2330, y: 640, w: 230, tilt: 4, image: "dirghayu-cards.jpg", alt: "Two printed Dirghayu cards on a table" }]
+        { tilt: -3, big: "1 card", small: "with one small thing to do now" },
+        { tilt: 4, big: "No Wi-Fi", small: "so it can't nag you" }
+      ]
     },
     {
-      id: "fractals", group: "quests", colour: "aqua", title: "Fractals of Life", line: "for slow looking",
-      image: "fractals.mp4", alt: "Moving poster of a blue kaleidoscope flower made of shells",
+      id: "fractals", column: 2, group: "quests", colour: "aqua", title: "Fractals of Life", line: "for slow looking",
+      image: "fractals.mp4", focus: "30%", alt: "Moving poster of a blue kaleidoscope flower made of shells",
       notes: [{ tilt: -4, big: "It moves", small: "shells, mirrored in p5.js" }],
       story: "A biomimetic meditation on symmetry and scale. The form draws from marine shells, to reflect how nature repeats, remembers and refines.",
       made: "p5.js"
     },
     {
-      id: "kaleido", group: "quests", colour: "pink", title: "Kaleidocosm", line: "for planets that bloom",
+      id: "kaleido", column: 3, group: "quests", colour: "pink", title: "Kaleidocosm", line: "for planets that bloom",
       image: "kaleido.jpg", alt: "Kaleidoscope flowers arranged like planets in orbit",
       notes: [{ tilt: 4, big: "Made in code", small: "then arranged like a solar system" }],
       story: "TODO: two sentences on how the kaleidoscopes work."
     },
     {
-      id: "nimbu", group: "quests", colour: "lime", title: "Nimbu Mirchi", line: "for scaring off bad luck",
+      id: "nimbu", column: 1, group: "quests", colour: "lime", title: "Nimbu Mirchi", line: "for scaring off bad luck",
       wide: true, image: "nimbu.jpg", alt: "Two umbrellas in green and yellow with the words 404 evil eye not found",
       notes: [{ tilt: -4, big: "404", small: "evil eye not found" }],
       story: "TODO: two sentences on where this came from and how you made it."

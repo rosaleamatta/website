@@ -35,87 +35,178 @@
 
 window.CASES = {
   legato: {
-    summary: "A robotic knee brace for older adults who do their rehab exercises at home. It changes the load as the knee moves, so no part of the lift is too much.",
+    summary: "A robotic knee brace for older adults who do their rehab at home. The load changes as the knee straightens, so no part of the lift is too much.",
     facts: [
-      ["My part", "TODO: what did you do yourself? Research, CAD, app, renders?"],
-      ["Team", "Team project"],
+      ["Team", "Rosalea, Koutilya, Harshit, Atharva and Dhruv"],
+      ["My part", "Research and visualisation"],
+      ["Made for", "A Design × AI Sprint on robotics for longevity"],
       ["With", "BIOMADE Lab, BITS Pilani Goa, for the physiotherapist survey"],
-      ["When", "TODO: month and year, and how many weeks"],
+      ["When", "December 2026"],
       ["Stage", "CAD and app design. No working prototype yet."]
     ],
     chapters: [
       {
         name: "Problem",
-        title: "The same weight feels different at every angle.",
+        title: "What knee osteoarthritis does",
         blocks: [
-          "Knee osteoarthritis has no cure, so people are sent home to build strength with ankle weights and bands. But a knee isn't equally strong all the way up. A weight that feels fine at the start of a lift can be too much near the top.",
-          { numbers: [{ big: "48M", small: "people in India live with knee osteoarthritis (2021)" }, { big: "70%", small: "of patients, at most, don't fully follow their home programme" }] },
-          { flow: ["The load gets too heavy", "It hurts halfway up", "People skip sessions", "Nobody sees until the next visit"] }
+          "The cushioning between the bones wears thin, and the joint gets stiff and swollen. Stairs start to hurt. So does getting up after you've been sitting for a while.",
+          "Over time people move less, and need more help with ordinary things. We wanted to help them stay on their feet for longer.",
+          { numbers: [
+            { big: "48M", small: "people in India live with knee osteoarthritis (2021)" },
+            { big: "365M", small: "people worldwide (2019)" },
+            { big: "73%", small: "of people with osteoarthritis are over 55" }
+          ] }
+        ]
+      },
+      {
+        name: "Treatments",
+        title: "What people can do about it now",
+        blocks: [
+          "There's no cure yet. The treatments are there to ease the pain and keep people moving.",
+          { treatments: [
+            { icon: "leg", name: "Exercise and physio", text: "It makes the leg stronger and the knee easier to move. This is the one that builds strength back, so we started here. The exercise we picked is the seated knee extension: sit on a chair, straighten your leg, lower it again." },
+            { icon: "scale", name: "Losing weight", text: "Less body weight means less load on the knee." },
+            { icon: "pills", name: "Painkillers", text: "They ease the pain and swelling. They don't bring strength back." },
+            { icon: "stick", name: "Braces and walking sticks", text: "They support you while you get on with your day." },
+            { icon: "knee", name: "Surgery", text: "A knee replacement, if it's still very bad after trying the rest." }
+          ] },
+          { sources: "From the NICE guideline on osteoarthritis (NG226, 2022)." }
+        ]
+      },
+      {
+        name: "Rehab week",
+        title: "A typical week of knee rehab",
+        blocks: [
+          "Some days you see a physiotherapist. The other days you do the same exercises at home. The plan is different for everyone, but a week could look like this.",
+          { week: [["Sunday", "clinic"], ["Monday", "home"], ["Tuesday", "clinic"], ["Wednesday", "home"], ["Thursday", "home"], ["Friday", "home"], ["Saturday", "clinic"]],
+            stages: [
+              { at: "clinic", name: "First assessment", text: "The physio checks how strong the knee is and how far it moves. Then they decide how many reps, how much resistance and how often." },
+              { at: "home", name: "Home exercise", text: "The patient does those exercises alone until the next visit." },
+              { at: "clinic", name: "Follow-up", text: "The physio looks at how it's going and changes the plan if it needs changing." }
+            ] },
+          "So for four days out of seven, nobody is there to see how the exercise went."
+        ]
+      },
+      {
+        name: "At home",
+        title: "The challenge of sticking to it at home",
+        blocks: [
+          "When the clinic visits end, people lose the feedback and support that kept them going. A lot of them stop.",
+          { diary: { wrote: 220, counted: 176, title: "Knee exercises", note: "In one study, patients wrote down 220 exercises. Sensors hidden in their ankle weights counted 176." },
+            still: { title: "Still doing the exercises", rows: [{ share: 57.8, when: "after 3 months" }, { share: 30.1, when: "after 5 years" }] },
+            also: [
+              { big: "Up to 70%", small: "of patients don't fully follow their home programme." },
+              { big: "44 to 49%", small: "of home sessions were missed over 24 weeks, in two groups with knee osteoarthritis." }
+            ] },
+          { notes: [
+            { big: "It hurts", small: "pain and tiredness make it hard to carry on" },
+            { big: "Is it working?", small: "they aren't sure the exercises help" },
+            { big: "No one's there", small: "the physio stops checking in after the visits" },
+            { big: "Do what?", small: "a few spoken instructions aren't enough" }
+          ] },
+          { sources: "From Essery et al. (2017), Bennell et al. (2014), Pisters et al. (2010) and Nicolson et al. (2018)." }
         ]
       },
       {
         name: "Physios",
-        title: "We asked about 50 physiotherapists what goes wrong at home.",
+        title: "We asked about 50 physiotherapists what goes wrong",
         blocks: [
           { numbers: [{ big: "70%", small: "see exercises done too fast" }, { big: "60%", small: "see poor control" }, { big: "58%", small: "see people stop short of the full range" }] },
-          "Most of them still prescribe the simplest tools. Of 48 who treat patients, 39 use bands and 34 use ankle weights. Only 3 use the machines that can match a person's strength.",
+          "Most of them give people the simplest tools. Of the 48 who treat patients, 39 use resistance bands and 34 use ankle weights. Only 3 use isokinetic machines, the big ones you find in clinics.",
           { quote: "“I would make resistance automatically adapt to the patient’s strength and knee angle throughout the movement.”", by: "A physiotherapist in the survey" }
         ]
       },
       {
-        name: "Question",
-        title: "We asked the question twice.",
+        name: "The load",
+        title: "Why the end of the lift is the hardest",
+        blocks: [
+          "Your knee is strongest when it's partly bent and gets weaker as it straightens. An ankle weight does the opposite. It pulls harder the straighter your leg gets.",
+          {
+            // For each knee angle: how strong the knee is, and what a 2.5 kg ankle weight asks of it (both in Nm, read off the graph in the deck)
+            lift: [[90, 83, 0], [75, 97, 2.54], [60, 100, 4.91], [45, 71, 6.94], [30, 43, 8.5]], target: 5,
+            caption: "Drag to straighten the leg. Strength is the average of an osteoarthritis study group, roughly read from Lanferdini et al. (2015). 5% is an example target for Legato, not a tested number."
+          }
+        ]
+      },
+      {
+        title: "So we rewrote our question",
         blocks: [
           { notes: [
             { big: "First try", small: "How might we make strength training at home easier and more effective?" },
             { big: "Second try", small: "How might we match the load to a person's strength at every angle, and help them keep going?" }
           ] },
-          "The second one told us what to build: something that knows where the knee is, and changes the load to suit."
+          "The second one told us what to build. It had to know where the knee is, and change the load to suit."
         ]
       },
       {
-        name: "Idea",
-        title: "Let the load follow the knee.",
+        name: "How it works",
+        title: "First it learns your knee",
         blocks: [
-          { photo: "legato-curve.jpg", alt: "Graph of resistance against knee angle. The ankle weight climbs as the leg straightens, while Legato's line falls.", caption: "An ankle weight gets harder as the leg straightens. Legato's target eases off. Strength data from Lanferdini et al. (2015)." },
+          "Legato runs a short set-up before you start. We're aiming for 30 seconds.",
           { steps: [
             { big: "Find the range", small: "You move your leg freely, and the brace notes where it's comfortable." },
-            { big: "Weigh the leg", small: "It lifts your relaxed leg to feel how heavy it is." },
-            { big: "Test three angles", small: "You push for three seconds at each one." },
-            { big: "Draw your curve", small: "It works out the load for every angle." }
+            { big: "Weigh the leg", small: "It gently lifts your relaxed leg to feel how heavy it is." },
+            { big: "Test your strength", small: "You push against it for three seconds, at three angles." },
+            { big: "Set the load", small: "It works out how much to resist at every angle." }
           ] },
-          "The physiotherapist still sets the programme and the overall load. If someone can't lift their leg yet, a separate mode helps them up."
+          "The physiotherapist still decides the plan and the overall load. If someone can't lift their leg on their own yet, a separate mode helps them up."
         ]
       },
       {
-        name: "Product",
-        title: "One brace, left leg or right.",
+        title: "Fitted at the clinic, used at home",
         blocks: [
-          { photo: "legato.jpg", alt: "Render of the white and black knee brace", caption: "CAD render" },
+          { photos: [
+            { photo: "legato-use-fit.jpg", alt: "A physiotherapist fits the brace on an older man's leg", caption: "The physio fits the brace and sets the plan." },
+            { photo: "legato-use-start.jpg", alt: "The man sits on a chair at home and fastens the straps", caption: "At home, you sit down and fasten the straps." },
+            { photo: "legato-use-lift.jpg", alt: "The man straightens his leg with the brace on", caption: "You do the set. If you stop halfway, it notes how far you got." },
+            { photo: "legato-use-review.jpg", alt: "The man looks at the app on his phone", caption: "You see how it went, and can share it with your physio." }
+          ] },
+          { sources: "These four pictures are AI generated, and the brace looks a little different in them." }
+        ]
+      },
+      {
+        name: "The brace",
+        title: "One brace for either leg",
+        blocks: [
+          { photo: "legato.jpg", alt: "Render of the white and black knee brace", caption: "Our CAD render" },
           { side: { photo: "legato-leg.jpg", alt: "The lower half of the brace strapped to a shin", caption: "The shin bar slides to fit long and short legs" },
-            text: ["The body is symmetrical, so the same brace fits either leg. Clinics only need to stock one kind.", "Four wide straps spread the pull across the thigh and shin.", "It plugs into the wall. That means no battery to charge, and less weight on the leg."] },
-          { photo: "legato-exploded.jpg", alt: "Line drawing of the circuit boards, fans and motor driver inside the thigh shell", caption: "What sits inside the thigh shell" }
+            text: ["The body is symmetrical, so the same brace fits a left or a right leg.", "Four wide straps hold it to the thigh and shin, with padding underneath so the hard parts don't dig in.", "It plugs into the wall, so there's no battery to charge. We're aiming for under 2 kg."] },
+          { circuit: "legato-circuit.png", alt: "Line drawing of the parts inside the thigh shell", caption: "Inside the thigh shell",
+            // across and down, in percent of the picture
+            parts: [[11.4, 61.3, "Cooling fan"], [33.2, 36.6, "Controller", "the small computer"], [54.6, 52.9, "Motor driver", "tells the motor how hard to push"], [73.6, 48.8, "Voltage converter", "24 V down to 5 V"], [81, 29.7, "Brake resistor", "turns extra energy into heat"]] }
         ]
       },
       {
-        name: "App",
-        title: "The app cheers you on and tells your physio the truth.",
+        name: "The app",
+        title: "The app keeps the diary for you",
         blocks: [
-          { photo: "legato-app.jpg", alt: "Phone screens from the Legato app", caption: "Set up, track, celebrate, check in" },
-          "In one study, patients wrote down 220 exercises. Hidden sensors counted 176. Legato counts for you, asks how your knee feels before each session, and flags a hard one for the next visit."
+          "The brace measures every rep and the app writes it down. At the next visit, the patient and the physio can look at what really happened.",
+          { app: [
+            { when: "Once, at the start", screens: [
+              { photo: "legato-app-calibrate.webp", alt: "App screen: Push as hard as you comfortably can, with a drawing of the leg at 30 degrees", name: "Set-up", text: "One instruction at a time, with a drawing of where your leg should be. You can go back and redo a step." }
+            ] },
+            { when: "Every session", screens: [
+              { photo: "legato-app-home.webp", alt: "App screen: Welcome, Lakshmi, with goals and a Start next session button", name: "Home", text: "Your goals, and one big button to start." },
+              { photo: "legato-app-checkin.webp", alt: "App screen: How is your knee feeling today? Good, Neutral or Flared", name: "Check-in", text: "You say how the knee feels first. Hard or short sessions get flagged for the physio." },
+              { photo: "legato-app-session.webp", alt: "App screen: Rep 1 of 7 with a load of 0.8 kg", name: "The set", text: "It counts your reps and shows the load as you go." }
+            ] },
+            { when: "After four weeks", screens: [
+              { photo: "legato-app-milestone.webp", alt: "App screen: Well done, Lakshmi! 4 weeks complete, from 0.7 kg to 1 kg", name: "A small win", text: "Going from 0.7 kg to 1 kg is worth celebrating. You can share the card, so your family can follow along." }
+            ] }
+          ] }
         ]
       },
       {
         name: "Next",
-        title: "It still has to prove itself.",
+        title: "What we still have to test",
         blocks: [
-          "The load, speed and weight are targets we worked out on paper. None of them has been measured yet.",
+          "The load, speed and weight are targets we worked out on paper. We haven't measured any of them on a real brace yet.",
           { steps: [
             { big: "On a bench", small: "Measure the load at several angles, and see what happens if a sensor fails." },
             { big: "On people", small: "Fit it with a physiotherapist and older adults. Can they put it on alone?" },
             { big: "In a clinic", small: "Rent out a few and see who keeps using them." }
           ] },
-          "TODO: what did this project teach you?"
+          "The plan is for clinics to buy the brace and rent it out, for about ₹6,500 every four weeks. When someone gets too strong for it, they give it back and carry on at the gym."
         ]
       }
     ]
@@ -308,10 +399,9 @@ window.CASES = {
   },
 
   crisis: {
-    summary: "A board game about rebuilding a city after a wildfire. We made it to find out how people bargain when there isn't enough for everyone.",
+    summary: "A board game about rebuilding a city after a wildfire. We made it to see how people bargain when there isn't enough for everyone.",
     facts: [
-      ["My part", "TODO: what did you do yourself?"],
-      ["Team", "Team of three"],
+      ["Team", "Arya Gangwar, Rosalea Matta and Devansh Gautam"],
       ["Course", "The Languages of Design"],
       ["When", "2025"],
       ["Tested", "Five games, one of them at IDC, IIT Bombay"]
@@ -321,74 +411,196 @@ window.CASES = {
         name: "Problem",
         title: "After a fire, everyone wants a different city.",
         blocks: [
-          "We looked at wildfires in California, Maui and Australia. The fire was only the start. Aid got stuck, rebuilding cost too much, and poorer communities were pushed out.",
-          { photo: "crisis-map.jpg", alt: "Diagram of coloured columns on a grid, linking big problems to smaller ones", caption: "Six big problems, and the smaller ones underneath them" }
-        ]
-      },
-      {
-        name: "Why a game",
-        title: "People tell you they'd be fair. A game shows you.",
-        blocks: [
-          "Ask someone how they'd rebuild and you'll get a sensible answer. Give them a role, a little money and a clock, and they start making deals.",
-          { photos: [
-            { photo: "crisis-idea.jpg", alt: "Early drawing of the board with a map in the middle and stages around the edge", caption: "First idea: a crisis stage, then a rebuilding stage" },
-            { photo: "crisis-idea2.jpg", alt: "Drawing of a map on rice paper under a metal grid", caption: "We wanted to burn a paper map, so every game started differently" }
+          "We studied three places that burned. In all of them the fire was only the start. Rebuilding got stuck on money, permits and who gets to decide.",
+          { fires: [
+            { place: "California", when: "2025", big: "57,687", unit: "acres burned", small: "Aid got stuck in paperwork, and vulnerable communities were pushed out." },
+            { place: "Maui", when: "2023", big: "6,693", unit: "acres burned", small: "A building permit there takes around 400 days. The county had to make a faster one." },
+            { place: "Australia", when: "2019 to 2020", big: "59.3 million", unit: "acres burned", small: "Crews were exhausted and short of equipment. Rebuilding brought back more Indigenous ways of burning." }
           ] }
         ]
       },
       {
-        name: "The game",
-        title: "One burnt city, three people, never enough money.",
+        name: "People",
+        title: "Everyone gets hit, but not in the same way.",
         blocks: [
-          { steps: [
-            { big: "It burns", small: "Players get a city map with part of it already gone." },
-            { big: "60 seconds", small: "The government sends help. When time's up, nothing moves." },
-            { big: "Make a deal", small: "Everyone argues over what to build next, while new cards make it worse." },
-            { big: "Vote", small: "After three rounds there's an election. Then you talk about what you did." }
+          "The closer to the middle, the harder the fire hits. Pick a circle to see who's in it.",
+          { people: [
+            { name: "Government", near: true, who: [
+              ["Disaster teams", "Run the evacuations with too little of everything."],
+              ["Local and state government", "Pay for the rebuild, and take the blame."],
+              ["City planners", "Make buildings fire-safe without running out of money."],
+              ["Environment agencies", "Work out how badly the land is damaged."],
+              ["Health departments", "Hospitals fill up fast."],
+              ["Transport", "Get food and supplies through."]] },
+            { name: "Citizens", near: true, who: [
+              ["City residents", "Lose their homes and don't know what comes next."],
+              ["Small shop owners", "Lose the shop, the customers, and get stuck on insurance."],
+              ["Working-class families", "Lose work while everything gets more expensive."],
+              ["Indigenous and rural communities", "Lose the land they live off, and often get too little aid."],
+              ["Firefighters", "Worn out, short of equipment, with health risks for years after."],
+              ["NGOs", "Bring relief and help people rebuild."]] },
+            { name: "Business", near: true, who: [
+              ["Builders", "New rules, and not enough material."],
+              ["Insurance companies", "Pay out big claims, then raise their prices."],
+              ["Power companies", "Fix the lines, and stop them starting the next fire."],
+              ["Hotels and tourism", "Visitors stop coming."],
+              ["Delivery and storage", "Damaged warehouses, and demand that keeps changing."]] },
+            { name: "Media", near: true, who: [
+              ["Journalists", "Shape what people believe, and where help goes."],
+              ["Activists and influencers", "Raise money and put pressure on the government."],
+              ["Alert services", "Send warnings and correct rumours."]] },
+            { name: "Lawmakers", who: [["National and international policy", "Set building rules, relief money and tax breaks for the years after."]] },
+            { name: "Aid groups", who: [["The UN, WHO and medical NGOs", "Send emergency money, medicine and advice."]] },
+            { name: "Research", who: [["Universities and labs", "Study how fires spread, and make materials that don't burn easily."]] }
           ] },
-          { photo: "crisis-cards.jpg", alt: "Crisis, dilemma and constraint cards", caption: "Crisis, dilemma and constraint cards" },
-          { side: { photo: "crisis-motive.jpg", alt: "The government's motive card", caption: "The government's motive card" },
-            text: ["Government, business and citizens each get a private motive.", "They trade money, and aura. Aura is how much people like you."] }
+          "The four groups in the middle became the four roles in our game. Media turned into the mediator, who runs the round and hands out the bad news."
+        ]
+      },
+      {
+        name: "Map",
+        title: "No problem here sits on its own.",
+        blocks: [
+          "That's what makes it a wicked problem. Fix one part and you pull on another. We mapped what each problem is made of, and what it does to people. Pick one to follow it.",
+          { web: { core: "Rebuilding a city after a fire", problems: [
+            { name: "Nobody trusts anybody", colour: "lilac", parts: [["Things stay hidden", "Alliances break easily"], ["Everyone wants something else", "Everything slows down"]] },
+            { name: "Business wants to look good", colour: "orange", parts: [["Help that's only for show", "Profit comes first"], ["A say in the rules", "The real causes stay"]] },
+            { name: "People don't trust the government", colour: "pink", parts: [["Nobody wants more tax", "Less money to rebuild"], ["Leaning on foreign aid", "It looks weak"]] },
+            { name: "Building green costs double", colour: "lime", parts: [["Not enough money", "Climate goals wait"], ["Cheap now or safe later", "Cheap wins"]] },
+            { name: "Technology helps some people", colour: "aqua", parts: [["AI or human workers", "The gap gets wider"], ["Fear of losing jobs", "Useful tech comes late"]] },
+            { name: "Government and citizens want different things", colour: "yellow", parts: [["Power plants before parks", "Citizens feel ignored"], ["Angry citizens", "Plans stop working"]] }
+          ] } },
+          { quote: "How might we show the hidden tension between people during a crisis?", by: "The question we took into the game" }
+        ]
+      },
+      {
+        name: "The game",
+        title: "People tell you they'd be fair. A game shows you.",
+        blocks: [
+          "Ask someone how they'd rebuild and you'll get a sensible answer. Give them a role, a little money and a clock, and they start making deals.",
+          { steps: [
+            { big: "It burns", small: "You get a city map with part of it already gone." },
+            { big: "60 seconds", small: "The government sends help. When time's up, nothing moves." },
+            { big: "Make a deal", small: "Everyone argues over what to build, while new cards make it worse." },
+            { big: "Vote", small: "After three rounds there's an election. Then you talk about what you did." }
+          ] }
+        ]
+      },
+      {
+        title: "Every rule comes from something real.",
+        blocks: [
+          { rules: [
+            ["Nobody knows where a fire will hit", "The burnt area changes every game"],
+            ["Help never has enough time", "60 seconds to place it"],
+            ["Some people have more power", "Each role has its own secret motive and special ability"],
+            ["Building green costs more now and pays off later", "Green tiles cost double and earn you aura"],
+            ["Money can change a decision", "Players can pay each other"],
+            ["Leaders can lose their seat", "Everyone votes after round three"]
+          ] }
+        ]
+      },
+      {
+        name: "Pieces",
+        title: "What's on the table",
+        blocks: [
+          { table: { photo: "crisis-table.jpg", alt: "The game in play: a city map pinned to a board, poker chips, cards, coloured tiles and folded player screens", pins: [
+            { x: 53, y: 50, big: "City map", small: "A 12 by 16 grid with houses, a power plant, a slum, a lake." },
+            { x: 73, y: 95, big: "Red marker", small: "Draws where the fire got to." },
+            { x: 35, y: 77, big: "Tiles", small: "Engraved with things like evacuation and emergency responders." },
+            { x: 31, y: 36, big: "Blocks", small: "Go on the map as the city gets rebuilt." },
+            { x: 7, y: 35, big: "Chips", small: "Money, and aura. Aura is how happy people are with you." },
+            { x: 47, y: 26, big: "Dice", small: "Roll it to ask for foreign aid." },
+            { x: 26, y: 12, big: "Player screens", small: "Hide your motive from the others." },
+            { x: 12, y: 91, big: "Cards", small: "Crisis, dilemma and constraint." },
+            { x: 14, y: 54, big: "The guide", small: "Our How to Survive booklet." }
+          ] } }
+        ]
+      },
+      {
+        title: "Everyone hides what they want.",
+        blocks: [
+          "Each player sits behind a folded screen. Turn one around to read what only that player can see.",
+          { screens: [
+            { name: "Government", front: "#6d1220", back: "#ffcbc9", ink: "#003c9a", want: "Keep order, run public services and stay stable.", power: "Ask for foreign aid at any time. The dice decides if it comes." },
+            { name: "Citizens", front: "#c94f12", back: "#ffdcbf", ink: "#6d1220", want: "Survive, get treated fairly and live well.", power: "Get double the government's aura and you become the government." },
+            { name: "Business", front: "#1d2b7d", back: "#d6cbea", ink: "#1d2b7d", want: "Make a profit, and find new ways to make more.", power: "Get double the government's aura and you can run a monopoly." }
+          ] }
+        ]
+      },
+      {
+        title: "Three kinds of cards make it harder.",
+        blocks: [
+          "Tap a card to turn it over.",
+          { cards: [
+            { name: "Crisis card", front: "crisis-card-crisis.png", back: "crisis-card-power.png", backAlt: "Power grid failure, level 3. The fire damages the city's power grid, causing widespread blackouts.", small: "Something goes wrong in the first 60 seconds, and it eats your resources." },
+            { name: "Dilemma card", front: "crisis-card-dilemma.png", back: "crisis-card-housing.png", backAlt: "Urban housing. Speed up permits and risk building fire-prone neighbourhoods, or keep strict rules and leave families in shelters for years.", small: "Two bad options. Here, house people fast or build it safe." },
+            { name: "Constraint card", front: "crisis-card-constraint.png", back: "crisis-card-vr.png", backAlt: "Virtual reality, with a photo of a headset on concrete.", small: "You have to use this in your plan, whether it fits or not." }
+          ] }
         ]
       },
       {
         name: "Playing",
         title: "Five games, and a lot of broken promises.",
         blocks: [
-          { notes: [
-            { big: "“I promise to build a park!”", small: "(Disclaimer: park may or may not exist.)", colour: "lime" },
-            { big: "“Foreign aid? More like foreign shame.”", small: "When the government had to ask for help", colour: "aqua" },
-            { big: "“A BMW showroom? Really?”", small: "When business got to build", colour: "yellow" },
-            { big: "“Govt. bik gayi!!”", small: "The government's been bought", colour: "lilac" }
-          ] },
-          { photos: [
-            { photo: "crisis-t1.jpg", alt: "Blue and wooden tiles on the city map", caption: "Saving the religious landmark, for the good press" },
-            { photo: "crisis-t4.jpg", alt: "A red dice and wooden tiles pinned on the map", caption: "Rolling for foreign aid" },
-            { photo: "crisis-t2.jpg", alt: "Laser-cut trays with sticky labels", caption: "Trays for each player's tiles" }
+          { games: [
+            { photo: "crisis-game1.jpg", alt: "Players laughing around the board during the first game", title: "The factory deal", text: "The government saved a religious landmark because it looked good. Then business offered to pay for its next election.", says: ["Don't worry, government. We'll fund your re-election campaign if you let us build that factory."] },
+            { photo: "crisis-game2.jpg", alt: "Four people around a table with the board, chips and cards", title: "No park, no taxes", text: "The military and the power plant came first, so citizens felt ignored. When the government asked for more tax, they said no.", says: ["I promise to build a park! (Disclaimer: park may or may not exist.)", "Foreign aid? More like foreign shame."] },
+            { photo: "crisis-game3.jpg", alt: "A player reaching over the board to place a tile", title: "The coworking space", text: "Business and citizens built it together. Then came the coffee shop and the gym, and most people couldn't afford it. The new college only taught job skills, and citizens weren't happy about that either.", says: ["Not everyone wants to be a plumber or a technician."] },
+            { photo: "crisis-game4.jpg", alt: "A laser-cut wooden board with handwritten labels for a hospital, shops, a school and a BMW showroom", title: "The BMW showroom", text: "Business built a showroom and a private airstrip. The government and citizens teamed up and got housing built. The poisoned land waited until the very end.", says: ["A BMW showroom? Really?"] },
+            { title: "At IDC, IIT Bombay", text: "Business paid straight away, so the government made most of its deals there. Poorer citizens struggled to get the basics.", says: ["Aag lagi hai toh corporate ke liye toh opportunity hai!", "I would never build something sustainable even if it was half price!", "Govt. bik gayi!!"], means: ["There's a fire, so business sees an opportunity!", "", "The government's been bought!"] }
           ] }
         ]
       },
       {
-        name: "Findings",
-        title: "Nobody paid extra to be green.",
+        name: "Insights",
+        title: "The same nine things kept happening.",
         blocks: [
-          { notes: [
-            { big: "Cheap wins", small: "Green tiles cost twice as much, so most games didn't use a single one." },
-            { big: "Trust is short", small: "Alliances formed fast and fell apart faster." },
-            { big: "Big things first", small: "Power plants were saved. Poisoned land waited until the end." }
-          ] },
-          { quote: "“I would never build something sustainable even if it was half price!”", by: "A player at IDC, IIT Bombay" }
+          "We wrote down everything we saw, then grouped it. The dots show which big problem each group comes back to. Pick one to follow it.",
+          { insights: {
+            links: { cost: ["Building green costs too much", "#a52a0b"], ready: ["Not ready for the next fire", "#ffb84d"], tech: ["Technology helps some people", "#f2643c"], business: ["Business wants to look good", "#ff8f8f"], trust: ["Nobody trusts anybody", "#4a66f5"] },
+            list: [
+              { big: "Cheap beats green", small: "Green paid off later. People bought what they could afford now.", from: ["ready", "cost"] },
+              { big: "Friends for now", small: "Alliances lasted as long as they were useful.", from: ["business", "trust"] },
+              { big: "Honest players lost out", small: "It was hard to win against people who bluffed.", from: ["business", "trust"] },
+              { big: "Keep the jobs", small: "When machines threatened work, players mixed people and machines.", from: ["trust", "tech"] },
+              { big: "AI helped the rich first", small: "Faster house permits for some, lost jobs for others.", from: ["tech", "ready"] },
+              { big: "Power before parks", small: "Military and energy got fixed first. Culture had to wait.", from: ["ready", "cost"] },
+              { big: "No to taxes", small: "Even when it meant better services.", from: ["trust"] },
+              { big: "Nothing to bargain with", small: "Citizens asked for green space, and had no way to push for it.", from: ["ready"] },
+              { big: "Good for the image", small: "Business helped out when people were watching.", from: ["trust", "business"] }
+            ] } }
         ]
       },
       {
-        name: "Result",
+        name: "Design",
+        title: "What that means for designers",
+        blocks: [
+          "Each insight asks something of whoever designs the next recovery plan.",
+          { means: [
+            ["If green stays expensive", "people rebuild cheap, and it burns again", "Make the safe option the one people can afford"],
+            ["If deals happen in private", "alliances fall apart when they're needed", "Make promises something you can hold people to"],
+            ["If nobody can check", "rumours and bluffing win", "Let people verify what they're told"],
+            ["If technology ignores jobs", "the gap gets wider", "Let people and machines share the work"],
+            ["If only some can use it", "the rest get left out of the recovery", "Design for the people with the least access"],
+            ["If plans stop at the emergency", "the city is safe and hard to live in", "Plan for ordinary days too"],
+            ["If taxes feel invisible", "people won't pay them", "Show where the money went"],
+            ["If parks can always wait", "they never get built", "Plan them with the hospital, in the same round"],
+            ["If help is only for show", "people stop believing in it", "Measure what it actually changed"]
+          ] }
+        ]
+      },
+      {
         title: "The game became a survival guide.",
         blocks: [
-          "We turned what we saw into principles for anyone designing in a crisis. One of them: make sustainability the standard, not the sacrifice.",
-          { photos: [
-            { photo: "crisis-book.jpg", alt: "Orange cover that reads How to Survive 101, Designers' Edition", caption: "How to Survive 101" },
-            { photo: "crisis-principles.jpg", alt: "Page of design principles in orange shapes", caption: "The principles" }
-          ] }
+          "We turned all of it into seven principles for anyone designing in a crisis.",
+          { guide: { cover: "How to survive 101", by: "Designers' edition", rules: [
+            "Make sustainability the standard, not the sacrifice.",
+            "Make openness the rule, and let people check it.",
+            "Use new technology fairly.",
+            "Let people and machines share the work.",
+            "Show people what changed, as soon as it does.",
+            "Build strong cities that people still want to live in.",
+            "Hold everyone to their promises for the long run."
+          ] } }
         ]
       },
       {
@@ -397,11 +609,11 @@ window.CASES = {
         blocks: [
           { notes: [
             { big: "Two citizens", small: "One rich and one poor, because they don't want the same things." },
-            { big: "A timer", small: "So a crisis feels like one." },
-            { big: "A bigger map", small: "With land outside the burnt part to fight over." }
+            { big: "A timer", small: "So a crisis feels like one.", colour: "yellow" },
+            { big: "A bigger map", small: "With land outside the burnt part to fight over.", colour: "aqua" },
+            { big: "Lucky cards", small: "One card that can turn the whole game around.", colour: "lime" }
           ] },
-          "These came from the feedback at IDC.",
-          "TODO: did you make any of these changes?"
+          "All four came from the people who played it at IDC."
         ]
       }
     ]

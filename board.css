@@ -1,67 +1,106 @@
-/* The table and the mat */
-.view { position: fixed; inset: var(--bar) 0 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
-.view.dragging { cursor: grabbing; }
+/* The projects page: a cutting mat with one row for each group */
 .mat {
-  position: absolute; left: 0; top: 0; width: 2860px; height: 900px; transform-origin: 0 0; border-radius: 26px;
+  margin: var(--bar) 16px 16px; padding: 72px clamp(28px, 4vw, 64px) 120px; border-radius: 22px;
+  position: relative; display: grid; gap: 136px;
   background:
-    linear-gradient(var(--mat-line) 1.5px, transparent 1.5px) 40px 40px / 100px 100px,
-    linear-gradient(90deg, var(--mat-line) 1.5px, transparent 1.5px) 40px 40px / 100px 100px,
-    linear-gradient(var(--mat-faint) 1px, transparent 1px) 40px 40px / 20px 20px,
-    linear-gradient(90deg, var(--mat-faint) 1px, transparent 1px) 40px 40px / 20px 20px,
+    linear-gradient(rgb(246 233 210 / 0.1) 1px, transparent 1px) -1px -1px / 40px 40px,
+    linear-gradient(90deg, rgb(246 233 210 / 0.1) 1px, transparent 1px) -1px -1px / 40px 40px,
     var(--mat);
-  box-shadow: 0 3px 0 #0e3d2b, 0 24px 50px rgb(42 23 18 / 0.35);
 }
-.mat.gliding { transition: transform 650ms cubic-bezier(0.22, 0.8, 0.24, 1); }
-.tick { position: absolute; color: var(--paper); opacity: 0.6; font: 700 15px/1 var(--sans); }
-.threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.threads path { fill: none; stroke: var(--paper); stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 3px 1.5px rgb(0 0 0 / 0.35)); transition: opacity 250ms; }
+.row { --gap: clamp(28px, 4vw, 64px); position: relative; display: grid; grid-template-columns: clamp(138px, 12.5vw, 176px) minmax(0, 1fr); gap: var(--gap); }
+.row ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin: 0; padding: 0; list-style: none; }
 
-.hello { position: absolute; width: 440px; margin: 0; color: var(--paper); font: 700 41px/1.05 var(--sans); letter-spacing: -0.04em; text-wrap: balance; }
-.group { position: absolute; width: max-content; margin: 0; color: var(--paper); font: 700 calc(58px * var(--boost, 1))/0.95 var(--sans); letter-spacing: -0.045em; transform-origin: 0 0; }
-.project, .set { display: contents; }
+/* A plain line ties each label to its first project */
+.row ul { position: relative; }
+.row ul::before { content: ""; position: absolute; left: calc(-1 * var(--gap)); width: var(--line); top: 58px; height: 1.5px; background: rgb(246 233 210 / 0.6); }
+.label { position: relative; z-index: 1; align-self: start; height: 116px; padding: 16px 16px 14px; background: var(--print); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 5px rgb(0 0 0 / 0.22); }
+.label h2 { margin: 0; color: var(--red); font: 700 1.45rem/1 var(--sans); letter-spacing: -0.04em; }
+.label p { margin: 0; font-size: 0.9rem; line-height: 1; }
 
-.thing { position: absolute; left: var(--x); top: var(--y); rotate: var(--tilt); transition: opacity 250ms; }
-.thing.held { cursor: grabbing; }
+.row li { grid-column: var(--column); grid-row: 1; position: relative; display: grid; grid-template-columns: minmax(0, 250px) 104px; }
+.tile { position: relative; z-index: 1; user-select: none; -webkit-user-select: none; display: block; padding: 8px 8px 14px; background: var(--print); color: var(--ink); text-decoration: none; box-shadow: 0 2px 5px rgb(0 0 0 / 0.22); transition: opacity 180ms; }
+.tile:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tile :is(img, video) { aspect-ratio: 4 / 3; object-fit: cover; background: #e9dcc6; }
+.tile strong { display: block; margin: 13px 6px 0; color: var(--red); font: 700 1.3rem/1.05 var(--sans); letter-spacing: -0.035em; }
+.tile span { display: block; margin: 4px 6px 0; font-size: 0.95rem; line-height: 1.25; }
+.tile:focus-visible { outline-color: var(--yellow); }
+.row .note { z-index: 2; align-self: end; width: 112px; min-height: 96px; margin: 0 0 22px -8px; padding: 16px 8px 11px 10px; font-size: 18px; user-select: none; -webkit-user-select: none; }
+.row .note b { margin-bottom: 4px; font-size: 25px; }
+.row .note.held { z-index: 5; cursor: grabbing; }
 
-@keyframes stick { from { rotate: calc(var(--tilt) + 9deg); translate: 0 -16px; } }
-.project .note { width: 128px; min-height: 104px; padding: 18px 9px 12px 11px; font-size: 20px; }
-.project .note b { margin-bottom: 4px; font-size: 27px; }
-.mat .note { animation: stick 420ms cubic-bezier(0.3, 1.5, 0.6, 1); }
+.row li.held { z-index: 6; }
+.row li.held .tile { cursor: grabbing; box-shadow: 0 14px 26px rgb(0 0 0 / 0.35); }
 
-.tape { position: absolute; padding: 5px 14px 6px; translate: -50% -50%; background: #f4dfa9; color: var(--ink); font: 400 26px/1 var(--hand); white-space: nowrap; box-shadow: 0 2px 3px rgb(0 0 0 / 0.25); pointer-events: none; transition: opacity 250ms; }
+/* Strings between projects, with a pin at each end and a bit of tape saying why */
+.strings { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+.strings g { color: var(--c); transition: opacity 180ms; }
+.strings path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 3px 1.5px rgb(0 0 0 / 0.35)); stroke-dasharray: 1; animation: pull 900ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+.strings circle { fill: currentColor; stroke: rgb(42 23 18 / 0.35); stroke-width: 1.5; filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.4)); }
+@keyframes pull { from { stroke-dashoffset: 1; } }
+.tape {
+  position: absolute; z-index: 3; translate: -50% -50%; padding: 6px 12px 7px; border: 0; white-space: nowrap;
+  background: #f4dfa9; color: var(--ink); font: 400 23px/1 var(--hand); box-shadow: 0 2px 3px rgb(0 0 0 / 0.28); transition: opacity 180ms;
+}
+.tape:hover, .tape[aria-pressed="true"] { background: var(--c); }
+.tape:focus-visible { outline-color: var(--yellow); }
 
+/* Point at a project or a label: what it's tied to stays, the rest steps back */
+.tracing :is(.tile, .note):not(.on *) { opacity: 0.35; }
+.row .note { transition: opacity 180ms; }
+.tracing :is(.strings g, .tape):not(.on) { opacity: 0.15; }
 
-.tools { position: fixed; right: 20px; bottom: 20px; z-index: 10; display: flex; gap: 6px; }
-.tools button { min-width: 44px; height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--paper); color: var(--red); font-weight: 600; box-shadow: 0 3px 10px rgb(0 0 0 / 0.3); }
-.tools button:hover { background: var(--print); }
-#out, #in { padding: 0; font-size: 1.4rem; line-height: 1; }
+.tidy { position: fixed; right: 34px; bottom: 34px; z-index: 9; height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--paper); color: var(--red); font-weight: 600; box-shadow: 0 3px 10px rgb(0 0 0 / 0.3); }
+.tidy:hover { background: var(--print); }
 
+@media (max-width: 1240px) {
+  .label h2 { font-size: 1.25rem; }
+  .row ul { gap: 36px 14px; }
+  .row li { grid-template-columns: minmax(0, 1fr) 92px; }
+  .row .note { width: 100px; padding: 14px 6px 10px 8px; font-size: 16px; }
+  .row .note b { font-size: 21px; }
+  .tape { font-size: 19px; padding: 5px 9px 6px; }
+}
+/* Tablets and small windows: the label goes on top, two projects side by side */
+@media (max-width: 1000px) {
+  .mat { gap: 130px; padding-top: 48px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .row ul::before { display: none; }
+  .label { z-index: 2; justify-self: start; width: auto; height: auto; padding: 13px 16px; flex-direction: row; align-items: baseline; gap: 14px; }
+  .row ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 104px 20px; }
+  .row li { grid-area: auto; grid-template-columns: minmax(0, 250px) 104px; }
+  .row .note { width: 112px; padding: 16px 8px 11px 10px; font-size: 18px; }
+  .row .note b { font-size: 25px; }
+  .tape { font-size: 22px; }
+}
 @media (max-width: 1100px) and (min-width: 761px) {
   .bar { grid-template-columns: auto 1fr; }
   .links { display: none; }
   .filters { justify-content: flex-end; }
 }
-
-/* Phones: the board becomes a scrolling page */
 @media (max-width: 760px) {
-  body { background: var(--mat); }
   .bar { height: auto; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 16px 8px; }
   .bar h1 { font-size: 1.3rem; }
   .links { gap: 14px; font-size: 0.85rem; }
   .filters { grid-column: 1 / -1; margin: 8px -16px 0; padding: 0 12px 2px; overflow-x: auto; scrollbar-width: none; }
   .filters a { padding: 10px 12px; font-size: 0.9rem; }
-  .tools, .threads, .tick, .tape { display: none; }
-  .view { position: static; overflow: hidden; touch-action: auto; cursor: auto; }
-  .mat { position: static; width: auto; height: auto; padding: 136px 18px 64px; border-radius: 0; box-shadow: none; transform: none !important; background-position: 0 0; }
-  .hello, .group { position: static; width: auto; }
-  .hello { margin-bottom: 52px; font-size: 2.4rem; }
-  .group { padding-top: 84px; font-size: 2.6rem; scroll-margin-top: 60px; }
-  .thing { position: relative; left: auto; top: auto; }
-  .set { display: block; }
-  .project { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin-top: 56px; }
-  .card { width: 100%; margin-bottom: 14px; }
-  .note { z-index: 1; cursor: auto; }
-  .project .note { width: 138px; }
-  .hello + .note { display: none; } /* it explains dragging, which phones don't have */
-  .scrap { display: none; }
+  .mat { margin: 116px 0 0; padding: 32px 18px 56px; border-radius: 0; }
+}
+/* Phones: one project after the other, zigzagging down the string */
+@media (max-width: 760px) {
+  .mat { gap: 96px; padding-bottom: 72px; }
+  .row ul { display: flex; flex-direction: column; gap: 92px; }
+  .row li { width: min(100%, 340px); grid-template-columns: minmax(0, 1fr) 100px; }
+  .row li:nth-child(even) { align-self: flex-end; grid-template-columns: 100px minmax(0, 1fr); }
+  .row li:nth-child(even) .tile { order: 2; }
+  .row li:nth-child(even) .note { margin: 0 -8px 22px 0; }
+  /* Crisis comes before Dirghāyu here, so Dirghāyu's string runs straight down to Nimbu Mirchi */
+  .row[aria-labelledby="research"] ul { flex-direction: column-reverse; }
+  .row[aria-labelledby="research"] li:nth-child(odd) { align-self: flex-end; grid-template-columns: 100px minmax(0, 1fr); }
+  .row[aria-labelledby="research"] li:nth-child(odd) .tile { order: 2; }
+  .row[aria-labelledby="research"] li:nth-child(odd) .note { margin: 0 -8px 22px 0; }
+  .row[aria-labelledby="research"] li:nth-child(even) { align-self: flex-start; grid-template-columns: minmax(0, 1fr) 100px; }
+  .row[aria-labelledby="research"] li:nth-child(even) .tile { order: 0; }
+  .row[aria-labelledby="research"] li:nth-child(even) .note { margin: 0 0 22px -8px; }
+  .row .note { width: 108px; cursor: default; }
+  .tape { font-size: 21px; }
 }

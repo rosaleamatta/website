@@ -1,0 +1,146 @@
+/* The Legato page's own pieces */
+:is(.treatments, .stages, .adherence, .lift, .circuit) h3 { font: 700 1.5rem/1.1 var(--sans); letter-spacing: -0.035em; }
+.icon { display: block; fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon .fill { fill: var(--orange); }
+.icon .thick { stroke-width: 11; }
+.icon .faint { opacity: 0.22; }
+.icon .go { stroke: var(--red); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.treatments p, .stages p, .sources, .screen p, .adherence p { text-wrap: pretty; }
+.chapter > .sources { margin-top: 28px; font-size: 1rem; max-width: 75ch; }
+
+/* Treatments: the one we picked is the big one */
+.treatments { display: grid; grid-template-columns: minmax(0, 1.05fr) repeat(2, minmax(0, 0.8fr)); gap: 44px 36px; }
+.treatments .icon { height: 104px; margin-left: -8px; }
+.treatments p { margin-top: 8px; line-height: 1.45; }
+.treatments li:first-child { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 28px 28px 32px; background: var(--red); color: var(--print); }
+.treatments li:first-child .icon { height: 230px; margin: 0; align-self: center; }
+.treatments li:first-child .go { stroke: var(--yellow); }
+.treatments li:first-child h3 { font-size: 2.1rem; letter-spacing: -0.045em; }
+.treatments li:first-child p { margin-top: 12px; font-size: 1.12rem; }
+
+/* The rehab week */
+.map { position: relative; padding-left: 104px; background: linear-gradient(rgb(23 87 63 / 0.12), rgb(23 87 63 / 0.12)) 0 44px / 100% 92px no-repeat, linear-gradient(rgb(255 166 99 / 0.35), rgb(255 166 99 / 0.35)) 0 150px / 100% 92px no-repeat; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map path { fill: none; }
+.map > svg path { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.lane { position: absolute; left: 14px; width: 78px; font-weight: 700; line-height: 1.15; }
+.lane.top { top: 90px; translate: 0 -50%; }
+.lane.low { top: 196px; translate: 0 -50%; }
+.days { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: 242px; }
+.days li { position: relative; text-align: center; }
+.days b { font-size: 1rem; }
+.spot { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--mat); color: var(--print); }
+.home > .spot { background: var(--orange); color: var(--ink); }
+.spot .icon { width: 34px; stroke-width: 3; }
+.days .spot { position: absolute; left: 50%; top: 60px; translate: -50% 0; }
+.days .home .spot { top: 166px; }
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
+.stages .spot { width: 44px; height: 44px; margin-bottom: 14px; }
+.stages .spot .icon { width: 26px; }
+.stages p { margin-top: 8px; font-size: 1.05rem; line-height: 1.45; }
+
+/* Sticking to it at home */
+.adherence { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px clamp(36px, 6vw, 80px); align-items: start; }
+.diary { padding: 26px 28px 22px 58px; rotate: -1.2deg; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 24px rgb(42 23 18 / 0.18);
+  background: linear-gradient(90deg, transparent 38px, var(--pink) 38px 39.5px, transparent 39.5px), repeating-linear-gradient(transparent 0 27px, rgb(23 87 63 / 0.16) 27px 28px), var(--print); }
+.diary h3, .diary .key { font-family: var(--hand); font-weight: 400; letter-spacing: 0; }
+.diary h3 { margin-bottom: 14px; font-size: 2.3rem; line-height: 1; }
+.diary svg { display: block; width: 100%; height: auto; }
+.diary path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.diary .missing { stroke: var(--red); }
+.diary svg .missing { stroke-dasharray: 3 5; }
+.diary .key { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 8px; font-size: 1.65rem; line-height: 1.15; }
+.diary .key .missing { color: var(--red); }
+.adherence > div > p { margin-top: 26px; font-size: 1.12rem; line-height: 1.45; }
+.still svg { display: block; width: min(100%, 400px); margin-top: 20px; }
+.still .all { fill: rgb(42 23 18 / 0.16); }
+.still .some { fill: var(--mat); }
+.still p { margin-top: 8px; font-size: 1.12rem; }
+.still b { color: var(--mat); }
+.also { margin-top: 36px; }
+.also div { padding: 16px 0; border-top: 2px solid var(--ink); }
+.also dt { color: var(--red); font: 700 2.1rem/1 var(--sans); letter-spacing: -0.045em; }
+.also dd { margin-top: 6px; font-size: 1.05rem; line-height: 1.4; }
+
+/* The leg you can straighten */
+.lift { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 64px); align-items: center; padding: clamp(20px, 3vw, 36px); background: var(--print); box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 22px rgb(42 23 18 / 0.12); }
+.leg { display: block; width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.leg .chair { stroke: rgb(42 23 18 / 0.32); stroke-width: 9; }
+.leg .limb { stroke: var(--ink); stroke-width: 26; }
+.leg .joint { fill: var(--orange); stroke: var(--print); stroke-width: 4; }
+.leg .cuff { fill: var(--red); stroke: none; }
+.pull { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-weight: 700; }
+.pull input { flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; background: none; cursor: grab; }
+.pull input:active { cursor: grabbing; }
+.pull input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ink); }
+.pull input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ink); }
+.pull input::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; margin-top: -15px; border: 4px solid var(--print); border-radius: 50%; background: var(--red); box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); }
+.pull input::-moz-range-thumb { width: 28px; height: 28px; border: 4px solid var(--print); border-radius: 50%; background: var(--red); box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; margin-top: 28px; line-height: 1.25; }
+.meter b { font: 700 3.2rem/0.85 var(--sans); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.meter .track { grid-column: 1 / -1; height: 22px; background: rgb(42 23 18 / 0.1); }
+.meter i { display: block; height: 100%; background: var(--red); }
+.weight b { color: var(--red); }
+.ours b { color: var(--mat); }
+.ours i { background: var(--mat); }
+.lift figcaption { grid-column: 1 / -1; max-width: 80ch; line-height: 1.4; }
+
+/* Inside the shell */
+.circuit { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px clamp(28px, 4vw, 56px); align-items: center; }
+.plan { position: relative; }
+.mark, .circuit li::before { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: var(--print); font-weight: 700; font-size: 1rem; line-height: 1; }
+.mark { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 3px var(--paper); }
+.circuit ol { margin-top: 18px; display: grid; gap: 14px; counter-reset: part; }
+.circuit li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 14px; line-height: 1.3; counter-increment: part; }
+.circuit li::before { content: counter(part); grid-row: span 2; }
+.circuit li b { align-self: center; }
+.circuit li span { grid-column: 2; }
+
+/* The app */
+.app > li + li { margin-top: 72px; }
+.app h3 { padding-top: 14px; border-top: 3px solid var(--red); color: var(--red); font: 700 1.5rem/1.1 var(--sans); letter-spacing: -0.035em; }
+.app ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(16px, 4.4vw, 64px); margin-top: 32px; }
+.screen button { display: block; width: min(100%, 270px); margin: 0 auto; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.screen img { aspect-ratio: 390 / 844; filter: drop-shadow(0 2px 2px rgb(42 23 18 / 0.2)) drop-shadow(0 14px 18px rgb(42 23 18 / 0.2)); }
+.screen h4 { margin: 24px 0 0; font: 700 1.3rem/1.15 var(--sans); letter-spacing: -0.03em; }
+.screen p { margin-top: 6px; font-size: 1.05rem; line-height: 1.4; }
+.many .screen > div { max-width: 270px; margin: 0 auto; }
+.one .screen { grid-column: 1 / -1; display: grid; grid-template-columns: 270px minmax(0, 34ch); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.one .screen h4 { margin: 0; font-size: 2.2rem; letter-spacing: -0.045em; }
+.one .screen p { margin-top: 10px; font-size: 1.25rem; }
+.app > li:last-child .screen { grid-template-columns: minmax(0, 34ch) 270px; justify-content: end; }
+.app > li:last-child button { order: 2; }
+
+@media (max-width: 1180px) {
+  .treatments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treatments li:first-child { grid-row: auto; grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .treatments li:first-child .icon { width: 40%; height: auto; flex: none; }
+}
+@media (max-width: 860px) {
+  .adherence, .circuit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .treatments .icon { height: 84px; }
+  .treatments li:first-child { flex-direction: column; align-items: stretch; padding: 24px; }
+  .treatments li:first-child .icon { width: 210px; align-self: center; }
+  /* The week runs down the page, swaying between the two sides */
+  .map { padding: 52px 0 12px; background-position: 104px 0, 100% 0; background-size: calc((100% - 104px) / 2) 100%; }
+  .lane { width: calc((100% - 104px) / 2); text-align: center; font-size: 0.95rem; }
+  .lane.top { left: 104px; top: 28px; }
+  .lane.low { left: auto; right: 0; top: 28px; }
+  .days { height: auto; grid-template-columns: minmax(0, 1fr); }
+  .days li { height: 68px; display: flex; align-items: center; }
+  .days .spot, .days .home .spot { top: 4px; left: calc(104px + (100% - 104px) * 0.25); }
+  .days .home .spot { left: calc(104px + (100% - 104px) * 0.75); }
+  .stages { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .lift { grid-template-columns: minmax(0, 1fr); }
+  .diary { padding: 22px 18px 18px 46px; background: linear-gradient(90deg, transparent 30px, var(--pink) 30px 31.5px, transparent 31.5px), repeating-linear-gradient(transparent 0 27px, rgb(23 87 63 / 0.16) 27px 28px), var(--print); }
+  .mark { width: 24px; height: 24px; font-size: 0.85rem; box-shadow: 0 0 0 2px var(--paper); }
+  .app ul { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .one .screen, .app > li:last-child .screen { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .app .screen > div, .app > li:last-child .screen > div { width: 270px; max-width: 100%; margin: 0 auto; justify-self: center; }
+  .app > li:last-child button { order: 0; }
+  .one .screen h4 { margin-top: 24px; font-size: 1.3rem; }
+  .one .screen p { margin-top: 6px; font-size: 1.05rem; }
+}

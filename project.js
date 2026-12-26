@@ -154,7 +154,10 @@
       const says = (label, text) => text && make("div", "", label && make("dt", "", label), make("dd", "", words(text)));
       return make("li", t.kept ? "kept" : "", make("div", "shot", shot), make("h3", "", t.name),
         make("dl", "", says(t.kept ? "Why we kept it" : t.bad ? "Worked" : "", t.good), says("Didn't", t.bad)));
-    }))
+    })),
+    ...window.crisisBlocks, // the Crisis page's own pieces: maps, cards that turn over, playtests
+    ...window.legatoBlocks, // the Legato page's own pieces: the rehab week, the diary, the leg you can move
+    app: (b) => window.legatoBlocks.app(b, enlarge)
   };
   const block = (b) => typeof b === "string" ? para(b) : kinds[Object.keys(kinds).find((k) => k in b)](b);
 
