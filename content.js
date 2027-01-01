@@ -33,7 +33,7 @@ window.BOARD = {
   corner: {
     title: "Namaste, I'm Rosalea.",
     text: [
-      "I like finding the small thing that makes something annoying to use, then building version after version until it stops.",
+      "I like finding that one small thing that makes something annoying to use, and then building version after version until it stops being annoying.",
       "I mess with drones, biodesign, and whatever else sticks!"
     ],
     photo: "home/portrait.jpg",
@@ -53,17 +53,17 @@ window.BOARD = {
 
     // Three small cards side by side. "focus" is which part of the photo stays in view (0% top, 100% bottom).
     feats: [
-      { title: "Gold in 10m air pistol", text: "I took up shooting as a summer project. In 2025 I won team gold at the Chandigarh State Shooting Championship and qualified for the pre-nationals.", photo: "home/shooting.jpg", alt: "Rosalea at an indoor range, arm out, aiming an air pistol at the targets", focus: "82%" },
-      { id: "paper", title: "I made paper out of a weed", text: "Lantana camara is an invasive plant that has taken over about 13 million hectares of India. Three of us from college started Lantana & Co., and we make paper from it by hand.", photo: "lantana/press.jpg", alt: "Rosalea pressing a wooden frame onto cloth, next to two wet sheets of dark green paper" },
-      { title: "Regional finals with BeeAlive", text: "BeeAlive is our project on how people live with honeybees. My teammate and I were South Asia and Middle East finalists in Stanford's Global Sustainability Challenge.", photo: "home/beealive.jpg", alt: "Rosalea and a teammate, arms crossed, in front of a whiteboard covered in BeeAlive notes", focus: "90%" }
+      { title: "Gold in 10m air pistol", text: "I picked up shooting as a summer project. In 2025 I won team gold at the Chandigarh State Shooting Championship and qualified for the pre-nationals.", photo: "home/shooting.jpg", alt: "Rosalea at an indoor range, arm out, aiming an air pistol at the targets", focus: "82%" },
+      { id: "paper", title: "I made paper out of a weed", text: "Lantana camara is an invasive weed that’s taken over about 13 million hectares of India. Three of us from college started Lantana & Co., and we make paper out of it by hand.", photo: "lantana/press.jpg", alt: "Rosalea pressing a wooden frame onto cloth, next to two wet sheets of dark green paper" },
+      { title: "Regional finals with BeeAlive", text: "BeeAlive is our project about how people live with honeybees. My teammate and I made it to the South Asia and Middle East finals of Stanford's Global Sustainability Challenge.", photo: "home/beealive.jpg", alt: "Rosalea and a teammate, arms crossed, in front of a whiteboard covered in BeeAlive notes", focus: "90%" }
     ],
 
     // Working experience, from the resume. Newest first.
     work: {
       title: "Where I've worked",
       list: [
-        { when: "Jan 2026 to now", role: "Co-founder", place: "Lantana & Co., Maharashtra", text: "We turn farm waste and invasive plants into useful materials. I've been looking at what the fibres are made of, how to process them and how the material performs.", link: { label: "See the paper", url: "#paper" } },
-        { when: "Jun to Jul 2026", role: "Practice School intern", place: "BIOMADE lab, BITS Pilani, Goa", text: "I worked on ideas for a mechanical rehab device and turned them into mechanisms and physical prototypes.", link: { label: "Read what I learnt there", url: "article.html?a=defend" } },
+        { when: "Jan 2026 to now", role: "Co-founder", place: "Lantana & Co., Maharashtra", text: "We turn farm waste and invasive plants into stuff you can actually use. I've been looking into what the fibres are made of, how to process them and how the material performs.", link: { label: "See the paper", url: "#paper" } },
+        { when: "Jun to Jul 2026", role: "Practice School intern", place: "BIOMADE lab, BITS Pilani, Goa", text: "I came up with ideas for a mechanical rehab device and built them into mechanisms and physical prototypes.", link: { label: "Read what I learnt there", url: "article.html?a=defend" } },
         { when: "May to Jun 2025", role: "Game experience designer", place: "Developing Indigenous Resources (DIR), Chandigarh", text: "I made a board game for kids, did field visits in Janta Colony and Dhanas, worked on safer drain covers, and put together the NGO's annual report.", link: { label: "Read about the game", url: "article.html?a=stories" } },
         { when: "Feb to Aug 2025", role: "Aeronautics club head", place: "BITS Design School, Mumbai" },
         { when: "Apr to Jul 2024", role: "Graphic design intern", place: "Ensemble IAS Academy, Solan" },
@@ -75,7 +75,7 @@ window.BOARD = {
   // The visitor map at the end of Rosa's corner
   visitors: {
     title: "Who's been here",
-    promise: "I only save the city, the country and a count. No names, no IP addresses."
+    promise: "I only save your city, your country and a count. I don’t keep names or IP addresses."
   },
 
   // The Side quests page
@@ -88,7 +88,7 @@ window.BOARD = {
       // The full articles are in articles.js. Use url: "https://..." instead of article: "..." to link somewhere else.
       articles: [
         { title: "A Design Should Be Able to Defend Itself", line: "How a biomechanics lab changed the way I think about product design", photo: "articles/defend-migration.jpg", alt: "Rosalea pointing at a slide about why knee braces slip", article: "defend" },
-        { title: "Beyond ABCs", line: "Storytelling as a tool for cognitive and emotional growth. From my time making a board game with the kids at DIR", photo: "articles/stories-cover.jpg", alt: "Rosalea playing the card game with a group of children, seen from behind them", article: "stories" }
+        { title: "Beyond ABCs", line: "What stories did for the kids at DIR, from when I made a board game with them", photo: "articles/stories-cover.jpg", alt: "Rosalea playing the card game with a group of children, seen from behind them", article: "stories" }
       ]
     },
     videos: {
@@ -117,6 +117,7 @@ window.BOARD = {
   // phone: false leaves it out on phones, where it would run behind another project.
   threads: [
     { from: "legato", to: "shredder", label: "a motor inside both", colour: "orange", at: 0.5 },
+    { from: "shredder", to: "dapple", label: "both shown in pieces", colour: "aqua", at: 0.5 },
     { from: "legato", to: "dirghayu", label: "both help you keep going", colour: "yellow", at: 0.5, phone: false },
     { from: "crisis", to: "dirghayu", label: "both run on cards", colour: "pink", at: 0.5 },
     { from: "dirghayu", to: "nimbu", label: "a blessing and a charm", colour: "lime", at: 0.5 },
@@ -133,11 +134,19 @@ window.BOARD = {
       ]
     },
     {
-      id: "shredder", column: 3, group: "product", colour: "aqua", title: "Paper shredder", line: "for classrooms and art studios",
+      id: "shredder", column: 2, group: "product", colour: "aqua", title: "Paper shredder", line: "for classrooms and art studios",
       image: "shredder-66.jpg", alt: "Pale grey faceted paper shredder model with a red slider",
       notes: [
         { tilt: -3, big: "1 slider", small: "forward, off, reverse" },
         { tilt: 4, big: "15 colours", small: "before I picked blue" }
+      ]
+    },
+    {
+      id: "dapple", column: 3, group: "product", colour: "lime", title: "Dapple", line: "for less screen and more sound",
+      image: "dapple.jpg", alt: "Green pocket music player made of three hinged triangles, with a speaker, a play dial and a screen",
+      notes: [
+        { tilt: 3, big: "3 triangles", small: "that fold into one" },
+        { tilt: -4, big: "25 min", small: "focus timer under the song" }
       ]
     },
     {
@@ -160,7 +169,7 @@ window.BOARD = {
       id: "fractals", column: 2, group: "quests", colour: "aqua", title: "Fractals of Life", line: "for slow looking",
       image: "fractals.mp4", focus: "30%", alt: "Moving poster of a blue kaleidoscope flower made of shells",
       notes: [{ tilt: -4, big: "It moves", small: "shells, mirrored in p5.js" }],
-      story: "A biomimetic meditation on symmetry and scale. The form draws from marine shells, to reflect how nature repeats, remembers and refines.",
+      story: "A study of symmetry and scale, based on sea shells and the way nature keeps repeating its shapes.",
       made: "p5.js"
     },
     {

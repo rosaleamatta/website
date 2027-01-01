@@ -23,6 +23,9 @@ main { padding-top: var(--bar); }
 .cover { position: relative; justify-self: center; width: min(100%, 540px); }
 .cover .card { width: 100%; padding: 14px; cursor: default; --tilt: -2deg; }
 .cover .card :is(img, video) { max-height: 56vh; object-fit: cover; }
+/* A poster is shown whole */
+.cover.tall { justify-self: center; width: min(100%, 540px); }
+.cover.tall .card img { max-height: none; height: auto; aspect-ratio: auto; }
 /* Small notes under the picture. They only touch its white border. */
 .cover .under { position: relative; display: flex; justify-content: flex-end; gap: 18px; margin: -8px 22px 0 0; }
 .cover .note { width: 132px; min-height: 104px; padding: 18px 10px 12px 12px; font-size: 20px; cursor: default; }

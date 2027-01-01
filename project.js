@@ -162,7 +162,7 @@
   const block = (b) => typeof b === "string" ? para(b) : kinds[Object.keys(kinds).find((k) => k in b)](b);
 
   /* ---------- header on the mat ---------- */
-  const coverBox = make("div", "cover", make("div", "card", picture(project.image, project.alt)));
+  const coverBox = make("div", study.cover ? "cover tall" : "cover", make("div", "card", picture(study.cover || project.image, project.alt)));
   // The notes sit under the picture, so nothing covers the project itself.
   coverBox.append(make("div", "under", ...project.notes.slice(0, 2).map((n, i) => note({ ...n, tilt: [-3, 2.5][i] }, project.colour))));
   const title = make("h1", project.title.split(" ").some((w) => w.length > 9) ? "long" : "", project.title);
